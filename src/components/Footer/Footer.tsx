@@ -75,10 +75,6 @@ export function Footer() {
               <Icon name="check" size={16} />
               {t.footer.paymentMethods}
             </li>
-            <li>
-              <Icon name="shield" size={16} />
-              {t.footer.credential}
-            </li>
           </ul>
         </div>
       </div>
