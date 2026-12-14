@@ -12,7 +12,7 @@ const pt = {
   meta: {
     title: 'Adriano Noronha | Passeios em Fernando de Noronha',
     description:
-      'Passeios guiados em Fernando de Noronha com guias credenciados: Ilha Tour, barco, canoa havaiana, mergulho e trilhas. Coletivo ou privativo, com reserva pelo WhatsApp.',
+      'Passeios guiados em Fernando de Noronha com guia credenciado Cadastur: Ilha Tour, barco, canoa havaiana, mergulho e trilhas. Coletivo ou privativo, com reserva pelo WhatsApp.',
   },
   common: {
     language: 'Idioma',
@@ -50,7 +50,7 @@ const pt = {
     ctaTours: 'Conhecer passeios',
     ctaAbout: 'Quem é o Adriano',
     photoAlt: 'Morro Dois Irmãos visto do mar em Fernando de Noronha',
-    chipCredentialPrefix: 'Guias credenciados',
+    chipCredentialPrefix: 'Guia credenciado',
     chipTypePrefix: 'Coletivo ou',
     chipTypeHighlight: 'privativo',
   },
@@ -58,7 +58,7 @@ const pt = {
     eyebrow: 'Passeios',
     title: 'Escolha como quer conhecer a ilha',
     description:
-      "Pela terra, pelo mar ou debaixo d'água. Passeios coletivos ou privativos, com guias credenciados e reserva direta pelo WhatsApp.",
+      "Pela terra, pelo mar ou debaixo d'água. Passeios coletivos ou privativos, com guia credenciado e reserva direta pelo WhatsApp.",
     tabsAria: 'Categorias de passeio',
     categories: {
       Todos: 'Todos',
@@ -151,7 +151,7 @@ const pt = {
     eyebrow: 'Sobre',
     title: 'Prazer, Adriano',
     description:
-      'Vivo em Fernando de Noronha e apresento a ilha com as histórias e os fatos do arquipélago. Atendo grupos e famílias, em passeios coletivos ou privativos, sempre em carro seguro e confortável.',
+      'Sou guia credenciado pelo Cadastur, vivo em Fernando de Noronha e apresento a ilha com as histórias e os fatos do arquipélago. Atendo grupos e famílias, em passeios coletivos ou privativos, sempre em carro seguro e confortável.',
     photoAlts: [
       'Adriano em frente ao Morro Dois Irmãos, na Baía dos Porcos',
       'Adriano de braços abertos no mirante do Morro Dois Irmãos',
@@ -160,7 +160,7 @@ const pt = {
       'Adriano mergulhando de snorkel em águas cristalinas',
     ],
     stats: [
-      { value: 'Morador', label: 'da ilha' },
+      { value: 'Cadastur', label: 'guia credenciado' },
       { value: 'Coletivo', label: 'ou privativo' },
       { value: 'Passeios', label: 'exclusivos' },
     ],
@@ -245,13 +245,13 @@ const pt = {
       ].join('\n'),
   },
   footer: {
-    text: 'Passeios guiados em Fernando de Noronha com guias credenciados, em grupo ou só para a sua família.',
+    text: 'Passeios guiados em Fernando de Noronha com guia credenciado, em grupo ou só para a sua família.',
     whatsappCta: 'Chamar no WhatsApp',
     navigation: 'Navegação',
     contact: 'Contato',
     payment: 'Pagamento',
     paymentMethods: 'Dinheiro, Pix ou cartão mediante link (incluindo taxas)',
-    credential: 'Guias credenciados Cadastur',
+    credential: 'Guia credenciado Cadastur',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos os direitos reservados.`,
   },
 }
@@ -262,7 +262,7 @@ const en: UiStrings = {
   meta: {
     title: 'Adriano Noronha | Tours in Fernando de Noronha',
     description:
-      'Guided tours in Fernando de Noronha with certified guides: island tour, boat trips, outrigger canoe, diving and trails. Shared or private, booked on WhatsApp.',
+      'Guided tours in Fernando de Noronha with a Cadastur-certified guide: island tour, boat trips, outrigger canoe, diving and trails. Shared or private, booked on WhatsApp.',
   },
   common: {
     language: 'Language',
@@ -300,7 +300,7 @@ const en: UiStrings = {
     ctaTours: 'Explore tours',
     ctaAbout: 'Meet Adriano',
     photoAlt: 'Morro Dois Irmãos seen from the sea in Fernando de Noronha',
-    chipCredentialPrefix: 'Certified guides',
+    chipCredentialPrefix: 'Certified guide',
     chipTypePrefix: 'Shared or',
     chipTypeHighlight: 'private',
   },
@@ -308,7 +308,7 @@ const en: UiStrings = {
     eyebrow: 'Tours',
     title: 'Choose how you want to explore the island',
     description:
-      'On land, at sea or underwater. Shared or private tours with certified guides and direct booking on WhatsApp.',
+      'On land, at sea or underwater. Shared or private tours with a certified guide and direct booking on WhatsApp.',
     tabsAria: 'Tour categories',
     categories: {
       Todos: 'All',
@@ -401,7 +401,7 @@ const en: UiStrings = {
     eyebrow: 'About',
     title: "Hi, I'm Adriano",
     description:
-      'I live in Fernando de Noronha and I show the island through the stories and facts of the archipelago. I welcome groups and families on shared or private tours, always in a safe and comfortable vehicle.',
+      'I am a Cadastur-certified guide, I live in Fernando de Noronha and I show the island through the stories and facts of the archipelago. I welcome groups and families on shared or private tours, always in a safe and comfortable vehicle.',
     photoAlts: [
       'Adriano in front of Morro Dois Irmãos at Baía dos Porcos',
       'Adriano with open arms at the Morro Dois Irmãos viewpoint',
@@ -410,7 +410,7 @@ const en: UiStrings = {
       'Adriano snorkeling in crystal-clear water',
     ],
     stats: [
-      { value: 'Island', label: 'local' },
+      { value: 'Cadastur', label: 'certified guide' },
       { value: 'Shared', label: 'or private' },
       { value: 'Exclusive', label: 'tours' },
     ],
@@ -495,13 +495,13 @@ const en: UiStrings = {
       ].join('\n'),
   },
   footer: {
-    text: 'Guided tours in Fernando de Noronha with certified guides, in a group or just for your family.',
+    text: 'Guided tours in Fernando de Noronha with a certified guide, in a group or just for your family.',
     whatsappCta: 'Chat on WhatsApp',
     navigation: 'Navigation',
     contact: 'Contact',
     payment: 'Payment',
     paymentMethods: 'Cash, Pix or card via payment link (fees included)',
-    credential: 'Cadastur certified guides',
+    credential: 'Cadastur-certified guide',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. All rights reserved.`,
   },
 }
@@ -510,7 +510,7 @@ const es: UiStrings = {
   meta: {
     title: 'Adriano Noronha | Paseos en Fernando de Noronha',
     description:
-      'Paseos guiados en Fernando de Noronha con guías acreditados: Ilha Tour, barco, canoa hawaiana, buceo y senderos. Compartidos o privados, con reserva por WhatsApp.',
+      'Paseos guiados en Fernando de Noronha con guía acreditado Cadastur: Ilha Tour, barco, canoa hawaiana, buceo y senderos. Compartidos o privados, con reserva por WhatsApp.',
   },
   common: {
     language: 'Idioma',
@@ -548,7 +548,7 @@ const es: UiStrings = {
     ctaTours: 'Ver paseos',
     ctaAbout: 'Conoce a Adriano',
     photoAlt: 'Morro Dois Irmãos visto desde el mar en Fernando de Noronha',
-    chipCredentialPrefix: 'Guías acreditados',
+    chipCredentialPrefix: 'Guía acreditado',
     chipTypePrefix: 'Compartido o',
     chipTypeHighlight: 'privado',
   },
@@ -556,7 +556,7 @@ const es: UiStrings = {
     eyebrow: 'Paseos',
     title: 'Elige cómo quieres conocer la isla',
     description:
-      'Por tierra, por mar o bajo el agua. Paseos compartidos o privados, con guías acreditados y reserva directa por WhatsApp.',
+      'Por tierra, por mar o bajo el agua. Paseos compartidos o privados, con guía acreditado y reserva directa por WhatsApp.',
     tabsAria: 'Categorías de paseo',
     categories: {
       Todos: 'Todos',
@@ -649,7 +649,7 @@ const es: UiStrings = {
     eyebrow: 'Sobre mí',
     title: 'Mucho gusto, soy Adriano',
     description:
-      'Vivo en Fernando de Noronha y presento la isla con las historias y los datos del archipiélago. Atiendo grupos y familias, en paseos compartidos o privados, siempre en un vehículo seguro y cómodo.',
+      'Soy guía acreditado por Cadastur, vivo en Fernando de Noronha y presento la isla con las historias y los datos del archipiélago. Atiendo grupos y familias, en paseos compartidos o privados, siempre en un vehículo seguro y cómodo.',
     photoAlts: [
       'Adriano frente al Morro Dois Irmãos, en la Baía dos Porcos',
       'Adriano con los brazos abiertos en el mirador del Morro Dois Irmãos',
@@ -658,7 +658,7 @@ const es: UiStrings = {
       'Adriano haciendo snorkel en aguas cristalinas',
     ],
     stats: [
-      { value: 'Residente', label: 'de la isla' },
+      { value: 'Cadastur', label: 'guía acreditado' },
       { value: 'Compartido', label: 'o privado' },
       { value: 'Paseos', label: 'exclusivos' },
     ],
@@ -743,13 +743,13 @@ const es: UiStrings = {
       ].join('\n'),
   },
   footer: {
-    text: 'Paseos guiados en Fernando de Noronha con guías acreditados, en grupo o solo para tu familia.',
+    text: 'Paseos guiados en Fernando de Noronha con guía acreditado, en grupo o solo para tu familia.',
     whatsappCta: 'Escribir por WhatsApp',
     navigation: 'Navegación',
     contact: 'Contacto',
     payment: 'Pago',
     paymentMethods: 'Efectivo, Pix o tarjeta mediante link (incluyendo tasas)',
-    credential: 'Guías acreditados Cadastur',
+    credential: 'Guía acreditado Cadastur',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos los derechos reservados.`,
   },
 }
