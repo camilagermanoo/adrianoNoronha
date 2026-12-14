@@ -251,7 +251,6 @@ const pt = {
     contact: 'Contato',
     payment: 'Pagamento',
     paymentMethods: 'Dinheiro, Pix ou cartão mediante link (incluindo taxas)',
-    credential: 'Guia credenciado Cadastur',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos os direitos reservados.`,
   },
 }
@@ -501,7 +500,6 @@ const en: UiStrings = {
     contact: 'Contact',
     payment: 'Payment',
     paymentMethods: 'Cash, Pix or card via payment link (fees included)',
-    credential: 'Cadastur-certified guide',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. All rights reserved.`,
   },
 }
@@ -749,7 +747,6 @@ const es: UiStrings = {
     contact: 'Contacto',
     payment: 'Pago',
     paymentMethods: 'Efectivo, Pix o tarjeta mediante link (incluyendo tasas)',
-    credential: 'Guía acreditado Cadastur',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos los derechos reservados.`,
   },
 }
