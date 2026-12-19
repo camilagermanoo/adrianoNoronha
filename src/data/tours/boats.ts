@@ -34,24 +34,14 @@ import vmSalaoDoisIrmaos from '../../assets/tours/lanchas/victa-maris/salao-dois
 import vmSalaoLateral from '../../assets/tours/lanchas/victa-maris/salao-lateral.webp?responsive'
 import vmCabine from '../../assets/tours/lanchas/victa-maris/cabine.webp?responsive'
 import vmCeviche from '../../assets/tours/lanchas/victa-maris/ceviche.webp?responsive'
-import vmFrutas from '../../assets/tours/lanchas/victa-maris/frutas.webp?responsive'
 import vmCevichePraia from '../../assets/tours/lanchas/victa-maris/ceviche-praia.webp?responsive'
-import vmLagosta from '../../assets/tours/lanchas/victa-maris/lagosta.webp?responsive'
 import vmDeckNoite from '../../assets/tours/lanchas/victa-maris/deck-noite.webp?responsive'
-import vmChurrasco from '../../assets/tours/lanchas/victa-maris/churrasco.webp?responsive'
-import vmSobremesa from '../../assets/tours/lanchas/victa-maris/sobremesa-por-do-sol.webp?responsive'
-import vmChurrascoMorro from '../../assets/tours/lanchas/victa-maris/churrasco-morro-do-pico.webp?responsive'
-import vmSobremesaTacas from '../../assets/tours/lanchas/victa-maris/sobremesa-tacas.webp?responsive'
-import vmLagostaMorro from '../../assets/tours/lanchas/victa-maris/lagosta-morro-do-pico.webp?responsive'
-import vmCocada from '../../assets/tours/lanchas/victa-maris/cocada.webp?responsive'
-import vmLagostaLaranjas from '../../assets/tours/lanchas/victa-maris/lagosta-laranjas.webp?responsive'
 import vmCevichePrato from '../../assets/tours/lanchas/victa-maris/ceviche-prato.webp?responsive'
 import vmSalaoCozinhaMar from '../../assets/tours/lanchas/victa-maris/salao-cozinha-mar.webp?responsive'
 import vmQuarto from '../../assets/tours/lanchas/victa-maris/quarto.webp?responsive'
 import vmCozinhaPico from '../../assets/tours/lanchas/victa-maris/cozinha-morro-do-pico.webp?responsive'
 import vmSofaLateral from '../../assets/tours/lanchas/victa-maris/sofa-lateral.webp?responsive'
 import vmCevicheBar from '../../assets/tours/lanchas/victa-maris/ceviche-bar.webp?responsive'
-import vmLagostaBalcao from '../../assets/tours/lanchas/victa-maris/lagosta-balcao.webp?responsive'
 import amPico from '../../assets/tours/lanchas/amostradinha/morro-do-pico.webp?responsive'
 import amFimDeTarde from '../../assets/tours/lanchas/amostradinha/dois-irmaos-fim-de-tarde.webp?responsive'
 import amProa from '../../assets/tours/lanchas/amostradinha/proa-dois-irmaos.webp?responsive'
@@ -342,9 +332,9 @@ const privateBoats: BoatConfig[] = [
         es: 'Lancha Victa Maris 50',
       },
       summary: {
-        pt: 'Passeio de 4 horas na área da APA, do Morro São José ao Morro Dois Irmãos, em uma lancha com ar-condicionado, internet via satélite e gastronomia premium a bordo, da entrada à sobremesa, com o cenário incomparável de Fernando de Noronha.',
-        en: 'A 4-hour trip through the APA area, from Morro São José to Morro Dois Irmãos, on a boat with air conditioning, satellite internet and premium dining on board, from starter to dessert, with the unmatched scenery of Fernando de Noronha.',
-        es: 'Paseo de 4 horas por el área de la APA, del Morro São José al Morro Dois Irmãos, en una lancha con aire acondicionado, internet satelital y gastronomía premium a bordo, de la entrada al postre, con el paisaje incomparable de Fernando de Noronha.',
+        pt: 'Lancha privativa de luxo em Fernando de Noronha, para casal ou grupo de até 27 pessoas. Roteiro de 4 horas pela área da APA, do Morro São José ao Morro Dois Irmãos. Inclui peixe e ceviche a bordo e gelo à vontade.',
+        en: 'A private luxury boat in Fernando de Noronha, for couples or groups of up to 27 people. A 4-hour route through the APA area, from Morro São José to Morro Dois Irmãos. Includes fish and ceviche on board and all the ice you need.',
+        es: 'Lancha privada de lujo en Fernando de Noronha, para parejas o grupos de hasta 27 personas. Recorrido de 4 horas por el área de la APA, del Morro São José al Morro Dois Irmãos. Incluye pescado y ceviche a bordo y hielo a voluntad.',
       },
       facts: [
         {
@@ -375,15 +365,15 @@ const privateBoats: BoatConfig[] = [
           icon: 'star',
           label: { pt: 'Gastronomia', en: 'Dining', es: 'Gastronomía' },
           value: {
-            pt: 'Ceviche, churrasco premium, lagosta grelhada e cocada',
-            en: 'Ceviche, premium barbecue, grilled lobster and cocada',
-            es: 'Ceviche, parrillada premium, langosta a la parrilla y cocada',
+            pt: 'Peixe e ceviche a bordo',
+            en: 'Fish and ceviche on board',
+            es: 'Pescado y ceviche a bordo',
           },
         },
         {
           icon: 'check',
-          label: { pt: 'Bebidas', en: 'Drinks', es: 'Bebidas' },
-          value: { pt: 'Open bar', en: 'Open bar', es: 'Barra libre' },
+          label: { pt: 'Gelo', en: 'Ice', es: 'Hielo' },
+          value: { pt: 'À vontade', en: 'All you need', es: 'A voluntad' },
         },
       ],
       includes: {
@@ -395,7 +385,8 @@ const privateBoats: BoatConfig[] = [
           'Equipamento de snorkel',
           'Amplo espaço interno e externo',
           'Privacidade, conforto e segurança',
-          'Serviço contínuo de alimentos e bebidas, com open bar',
+          'Peixe e ceviche a bordo',
+          'Gelo à vontade',
         ],
         en: [
           'Experienced crew and personalized service',
@@ -405,7 +396,8 @@ const privateBoats: BoatConfig[] = [
           'Snorkel gear',
           'Plenty of indoor and outdoor space',
           'Privacy, comfort and safety',
-          'Continuous food and drink service, with an open bar',
+          'Fish and ceviche on board',
+          'All the ice you need',
         ],
         es: [
           'Tripulación experimentada y atención personalizada',
@@ -415,7 +407,8 @@ const privateBoats: BoatConfig[] = [
           'Equipo de snorkel',
           'Amplio espacio interno y externo',
           'Privacidad, comodidad y seguridad',
-          'Servicio continuo de comidas y bebidas, con barra libre',
+          'Pescado y ceviche a bordo',
+          'Hielo a voluntad',
         ],
       },
       photos: [
@@ -425,19 +418,9 @@ const privateBoats: BoatConfig[] = [
         vmSalao,
         vmSalaoCozinhaMar,
         vmQuarto,
-        vmLagostaMorro,
-        vmLagosta,
-        vmLagostaLaranjas,
-        vmLagostaBalcao,
         vmCevicheBar,
         vmCevichePraia,
         vmCevichePrato,
-        vmFrutas,
-        vmChurrascoMorro,
-        vmChurrasco,
-        vmSobremesa,
-        vmSobremesaTacas,
-        vmCocada,
         vmDeckNoite,
       ],
       priceUnit: 'total',
@@ -446,20 +429,30 @@ const privateBoats: BoatConfig[] = [
           label: { pt: 'Casal (2 pessoas)', en: 'Couple (2 people)', es: 'Pareja (2 personas)' },
           amount: 5000,
         },
-        { label: { pt: '4 pessoas', en: '4 people', es: '4 personas' }, amount: 10000 },
-        { label: { pt: '6 pessoas', en: '6 people', es: '6 personas' }, amount: 15000 },
-        { label: { pt: '8 pessoas', en: '8 people', es: '8 personas' }, amount: 20000 },
+        {
+          label: { pt: 'De 3 a 10 pessoas', en: '3 to 10 people', es: 'De 3 a 10 personas' },
+          amount: 10000,
+        },
+        {
+          label: {
+            pt: 'A partir da 11ª pessoa',
+            en: 'From the 11th person on',
+            es: 'A partir de la 11.ª persona',
+          },
+          amount: 400,
+          unit: 'perPerson',
+        },
       ],
       priceNote: {
-        pt: 'Experiência a R$ 2.500 por pessoa. A partir da 9ª pessoa, + R$ 2.500 por pessoa, até 27 pessoas.',
-        en: 'Experience at R$ 2,500 per person. From the 9th person on, + R$ 2,500 per person, up to 27 people.',
-        es: 'Experiencia a R$ 2.500 por persona. A partir de la 9.ª persona, + R$ 2.500 por persona, hasta 27 personas.',
+        pt: 'A partir da 11ª pessoa, + R$ 400 por pessoa, até 27 pessoas.',
+        en: 'From the 11th person on, + R$ 400 per person, up to 27 people.',
+        es: 'A partir de la 11.ª persona, + R$ 400 por persona, hasta 27 personas.',
       },
     },
     summary: {
-      pt: 'Ar-condicionado, internet via satélite, open bar e gastronomia premium a bordo, com lagosta grelhada.',
-      en: 'Air conditioning, satellite internet, an open bar and premium dining on board, with grilled lobster.',
-      es: 'Aire acondicionado, internet satelital, barra libre y gastronomía premium a bordo, con langosta a la parrilla.',
+      pt: 'Lancha de luxo para casal ou grupo de até 27 pessoas, com peixe e ceviche a bordo e gelo à vontade.',
+      en: 'A luxury boat for couples or groups of up to 27 people, with fish and ceviche on board and all the ice you need.',
+      es: 'Lancha de lujo para parejas o grupos de hasta 27 personas, con pescado y ceviche a bordo y hielo a voluntad.',
     },
     imagePosition: 'center 72%',
     gallery: [
@@ -479,84 +472,7 @@ const privateBoats: BoatConfig[] = [
       vmCevichePraia,
       vmCeviche,
       vmCevichePrato,
-      vmFrutas,
-      vmChurrascoMorro,
-      vmChurrasco,
-      vmLagostaMorro,
-      vmLagosta,
-      vmLagostaLaranjas,
-      vmLagostaBalcao,
-      vmCocada,
-      vmSobremesaTacas,
-      vmSobremesa,
       vmDeckNoite,
-    ],
-    policies: [
-      {
-        icon: 'star',
-        title: {
-          pt: 'Gastronomia premium',
-          en: 'Premium dining',
-          es: 'Gastronomía premium',
-        },
-        items: {
-          pt: [
-            'Entrada: ceviche fresco e seleção de frutas tropicais',
-            'Churrasco premium: picanha argentina, queijo coalho, linguiça calabresa e pão de alho',
-            'Prato principal: lagosta grelhada',
-            'Sobremesa: cocada artesanal',
-          ],
-          en: [
-            'Starter: fresh ceviche and a selection of tropical fruit',
-            'Premium barbecue: Argentine picanha, grilled coalho cheese, calabresa sausage and garlic bread',
-            'Main course: grilled lobster',
-            'Dessert: homemade cocada',
-          ],
-          es: [
-            'Entrada: ceviche fresco y selección de frutas tropicales',
-            'Parrillada premium: picaña argentina, queso coalho, longaniza calabresa y pan de ajo',
-            'Plato principal: langosta a la parrilla',
-            'Postre: cocada artesanal',
-          ],
-        },
-      },
-      {
-        icon: 'check',
-        title: {
-          pt: 'Open bar a bordo',
-          en: 'Open bar on board',
-          es: 'Barra libre a bordo',
-        },
-        items: {
-          pt: [
-            'Energético Red Bull: tradicional, tropical, melancia e sugar free',
-            'Destilados: Absolut, Chivas Regal 12, Black Label 12 e Beefeater London',
-            'Vinhos e espumantes: Freixenet Rosé, Freixenet Pinot Grigio, Cabriz Sauvignon Blanc e Chandon Brut',
-            'Licores: Licor 43, Ballena, Aperol e Fireball',
-            'Drinks prontos: Smirnoff Ice, Skol Beats GT e Skol Beats Senses',
-            'Água com e sem gás, água tônica, Coca-Cola, Coca-Cola Zero, Fanta Uva, Fanta Laranja, Guaraná Antarctica e Guaraná Antarctica Zero',
-            'Todo o gelo necessário está incluído',
-          ],
-          en: [
-            'Red Bull energy drink: original, tropical, watermelon and sugar free',
-            'Spirits: Absolut, Chivas Regal 12, Black Label 12 and Beefeater London',
-            'Wines and sparkling wines: Freixenet Rosé, Freixenet Pinot Grigio, Cabriz Sauvignon Blanc and Chandon Brut',
-            'Liqueurs: Licor 43, Ballena, Aperol and Fireball',
-            'Ready-made drinks: Smirnoff Ice, Skol Beats GT and Skol Beats Senses',
-            'Still and sparkling water, tonic water, Coca-Cola, Coca-Cola Zero, Fanta Grape, Fanta Orange, Guaraná Antarctica and Guaraná Antarctica Zero',
-            'All the ice you need is included',
-          ],
-          es: [
-            'Energizante Red Bull: tradicional, tropical, sandía y sugar free',
-            'Destilados: Absolut, Chivas Regal 12, Black Label 12 y Beefeater London',
-            'Vinos y espumantes: Freixenet Rosé, Freixenet Pinot Grigio, Cabriz Sauvignon Blanc y Chandon Brut',
-            'Licores: Licor 43, Ballena, Aperol y Fireball',
-            'Bebidas listas: Smirnoff Ice, Skol Beats GT y Skol Beats Senses',
-            'Agua con y sin gas, agua tónica, Coca-Cola, Coca-Cola Zero, Fanta Uva, Fanta Naranja, Guaraná Antarctica y Guaraná Antarctica Zero',
-            'Todo el hielo necesario está incluido',
-          ],
-        },
-      },
     ],
   },
   {

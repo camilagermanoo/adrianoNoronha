@@ -273,7 +273,11 @@ describe('TourPage', () => {
       expect(
         screen.getByRole('rowheader', { name: 'Passeio sem refeição (até 4 pessoas)' }),
       ).toBeInTheDocument()
-      expect(screen.getByRole('heading', { name: 'Open bar a bordo' })).toBeInTheDocument()
+      expect(screen.getByRole('rowheader', { name: 'De 3 a 10 pessoas' })).toBeInTheDocument()
+      expect(
+        screen.getByText('A partir da 11ª pessoa, + R$ 400 por pessoa, até 27 pessoas.'),
+      ).toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'Open bar a bordo' })).not.toBeInTheDocument()
       expect(screen.getAllByText('Leve a sua')).toHaveLength(2)
       expect(
         screen.getByRole('rowheader', { name: 'Banco do Sueste ou Leste: 20h, até 4 pescadores' }),
