@@ -1,0 +1,27 @@
+name: Manter o banco ativo
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Consultar o banco
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar os ajustes das lanchas
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "O banco ainda não foi configurado."
+            exit 0
+          fi
+          curl --fail --silent --show-error --output /dev/null \
+            --header "apikey: $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/boat_settings?select=boat_id&limit=1"

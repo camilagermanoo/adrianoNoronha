@@ -1,5 +1,6 @@
 import type { Tour } from '../../types'
-import { boatTours } from './boats'
+import { buildPrivateBoatsTour, otherBoatTours, privateBoats } from './boats'
+import { applyBoatSettings, type BoatSetting } from './boatSettings'
 import { divingTours } from './diving'
 import { experienceTours } from './experiences'
 import { landTours } from './land'
@@ -37,14 +38,19 @@ const orderIndex = (tour: Tour) => {
   return index === -1 ? tourOrder.length : index
 }
 
-export const tours: Tour[] = [
-  ...landTours,
-  ...seaTours,
-  ...divingTours,
-  ...boatTours,
-  ...experienceTours,
-  ...rentalTours,
-].sort((a, b) => orderIndex(a) - orderIndex(b))
+export function buildTours(settings: BoatSetting[] = []): Tour[] {
+  return [
+    ...landTours,
+    ...seaTours,
+    ...divingTours,
+    buildPrivateBoatsTour(applyBoatSettings(privateBoats, settings)),
+    ...otherBoatTours,
+    ...experienceTours,
+    ...rentalTours,
+  ].sort((a, b) => orderIndex(a) - orderIndex(b))
+}
+
+export const tours: Tour[] = buildTours()
 
 export const tourRedirects: Record<string, string> = {
   'lancha-invictus-fly': 'lanchas-privativas',

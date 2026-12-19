@@ -1,8 +1,9 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useMemo, useState, type FormEvent } from 'react'
 import { contactInfo, whatsAppLink } from '../../data/navigation'
-import { tours } from '../../data/tours'
+import { useTours } from '../../data/tours/context'
 import { useLanguage } from '../../i18n/context'
 import type { Localized } from '../../i18n/locales'
+import type { Tour } from '../../types'
 import { cx } from '../../utils/classNames'
 import { Icon } from '../Icon/Icon'
 import styles from './ContactForm.module.css'
@@ -41,24 +42,28 @@ interface TourChoice {
   suffix?: Localized
 }
 
-const tourChoices: TourChoice[] = tours.flatMap((tour) => {
-  const rule = splitTours[tour.id]
-  if (!rule || !tour.options) return [{ id: tour.id, title: tour.title }]
-  return rule.optionOrder.flatMap((optionId) => {
-    const option = tour.options?.find((item) => item.id === optionId)
-    if (!option) return []
-    const id = `${tour.id}-${option.id}`
-    return [
-      rule.includeTourTitle
-        ? { id, title: tour.title, suffix: option.title }
-        : { id, title: option.title },
-    ]
+function buildTourChoices(tours: Tour[]): TourChoice[] {
+  return tours.flatMap((tour) => {
+    const rule = splitTours[tour.id]
+    if (!rule || !tour.options) return [{ id: tour.id, title: tour.title }]
+    return rule.optionOrder.flatMap((optionId) => {
+      const option = tour.options?.find((item) => item.id === optionId)
+      if (!option) return []
+      const id = `${tour.id}-${option.id}`
+      return [
+        rule.includeTourTitle
+          ? { id, title: tour.title, suffix: option.title }
+          : { id, title: option.title },
+      ]
+    })
   })
-})
+}
 
 export function ContactForm() {
   const { t, l } = useLanguage()
   const id = useId()
+  const tours = useTours()
+  const tourChoices = useMemo(() => buildTourChoices(tours), [tours])
   const [name, setName] = useState('')
   const [dates, setDates] = useState('')
   const [people, setPeople] = useState('2')
