@@ -22,7 +22,6 @@ const splitTours: Record<string, SplitRule> = {
       'fish-hunter',
       'italiana-ferretti',
       'descaradinha',
-      'carbrasmar-41',
       'trovao-dos-mares',
       'junco-38',
       'my-love',
