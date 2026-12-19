@@ -29,16 +29,17 @@ O Adriano é guia credenciado em Fernando de Noronha e divulgava seus passeios e
 
 ## Funcionalidades
 
-|     | Funcionalidade                   | Detalhes                                                                                                                                    |
-| --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🌎  | **Português, inglês e espanhol** | Troca instantânea, lembra a escolha do visitante e detecta o idioma do navegador. Título, descrição e `lang` da página acompanham o idioma. |
-| 💬  | **Reserva pelo WhatsApp**        | Planejador rápido, formulário de combo e botões de cada passeio geram a mensagem pronta no idioma do visitante.                             |
-| 🗂️  | **Catálogo filtrável**           | Abas por categoria (Terra, Mar, Mergulho, Aluguel) com contadores e janela de detalhes acessível.                                           |
-| 🗓️  | **Roteiros de 3, 5 e 7 dias**    | Linha do tempo dia a dia montada a partir do catálogo de passeios.                                                                          |
-| 🎠  | **Carrossel de destinos**        | Rolagem infinita e automática, que pausa com mouse, toque ou foco e respeita `prefers-reduced-motion`.                                      |
-| ⭐  | **Depoimentos reais**            | Exibidos no idioma original, com aviso de tradução nos demais idiomas.                                                                      |
-| 🧭  | **Navegação inteligente**        | Menu destaca a seção visível, botão de voltar ao topo e animações suaves ao rolar.                                                          |
-| 🔗  | **Prévia ao compartilhar**       | Metadados Open Graph e Twitter Card com imagem própria.                                                                                     |
+|     | Funcionalidade                   | Detalhes                                                                                                                                                |
+| --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🌎  | **Português, inglês e espanhol** | Troca instantânea, lembra a escolha do visitante e detecta o idioma do navegador. Título, descrição e `lang` da página acompanham o idioma.             |
+| 💬  | **Reserva pelo WhatsApp**        | Planejador rápido, formulário de combo e botões de cada passeio geram a mensagem pronta no idioma do visitante.                                         |
+| 🗂️  | **Catálogo filtrável**           | Abas por categoria (Terra, Mar, Mergulho, Aluguel) com contadores e janela de detalhes acessível.                                                       |
+| 🗓️  | **Roteiros de 3, 5 e 7 dias**    | Linha do tempo dia a dia montada a partir do catálogo de passeios.                                                                                      |
+| 🎠  | **Carrossel de destinos**        | Rolagem infinita e automática, que pausa com mouse, toque ou foco e respeita `prefers-reduced-motion`.                                                  |
+| ⭐  | **Depoimentos reais**            | Exibidos no idioma original, com aviso de tradução nos demais idiomas.                                                                                  |
+| 🧭  | **Navegação inteligente**        | Menu destaca a seção visível, botão de voltar ao topo e animações suaves ao rolar.                                                                      |
+| 🔗  | **Prévia ao compartilhar**       | Metadados Open Graph e Twitter Card com imagem própria.                                                                                                 |
+| 🛠️  | **Painel do Adriano**            | Em `/admin`, com login, o Adriano arquiva lanchas, muda preços e organiza fotos sem mexer no código. Veja [docs/painel-admin.md](docs/painel-admin.md). |
 
 <div align="center">
   <img src="docs/preview-desktop.webp" alt="Página inicial no computador" width="640" />
@@ -54,6 +55,7 @@ O Adriano é guia credenciado em Fernando de Noronha e divulgava seus passeios e
 - **[vite-imagetools](https://github.com/JonasKruckenberg/imagetools)** e **[Fontsource](https://fontsource.org/)** para imagens responsivas e fontes locais
 - **[Vitest](https://vitest.dev/)** e **[Testing Library](https://testing-library.com/)** para testes automatizados
 - **[Oxlint](https://oxc.rs/)** e **[Prettier](https://prettier.io/)** para qualidade e padronização do código
+- **[Supabase](https://supabase.com/)** para o login, o banco de dados e as fotos do painel
 - **GitHub Actions**, **Vercel** e **GitHub Pages** para publicação contínua
 
 ## Decisões técnicas
@@ -99,6 +101,8 @@ src/
 ├── data/          catálogo de passeios, roteiros, destinos, depoimentos e FAQ
 ├── hooks/         rolagem automática, seção ativa, animação ao rolar
 ├── i18n/          idiomas, contexto, provider e textos da interface
+├── lib/           configuração do Supabase
+├── pages/         página inicial, página de passeio e painel (admin/)
 ├── styles/        tokens de design e estilos globais
 ├── test/          configuração e utilitários de teste
 ├── types/         tipos compartilhados
@@ -135,6 +139,8 @@ O site é publicado automaticamente a cada push na branch `main`:
 
 - **[Vercel](https://www.adrianonoronhapasseios.com.br/)**: endereço principal, no domínio www.adrianonoronhapasseios.com.br (DNS no Registro.br), via integração com o GitHub
 - **[GitHub Pages](https://camilagermanoo.github.io/adrianoNoronha/)**: espelho, publicado pelo workflow `.github/workflows/ci.yml` somente depois que formatação, lint, testes e build passam
+
+O painel usa as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (modelo em `.env.example`). Sem elas, o site funciona normalmente com as informações do código. O passo a passo da configuração está em [docs/painel-admin.md](docs/painel-admin.md).
 
 ## Fluxo de trabalho
 

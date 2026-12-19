@@ -4,6 +4,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
+import { ToursProvider } from './data/tours/ToursProvider'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import './styles/global.css'
 
@@ -17,7 +18,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <LanguageProvider>
-        <App />
+        <ToursProvider>
+          <App />
+        </ToursProvider>
       </LanguageProvider>
     </BrowserRouter>
   </StrictMode>,

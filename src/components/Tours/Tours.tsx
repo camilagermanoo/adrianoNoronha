@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { tours } from '../../data/tours'
+import { useTours } from '../../data/tours/context'
 import { useLanguage } from '../../i18n/context'
-import type { TourCategory } from '../../types'
+import type { Tour, TourCategory } from '../../types'
 import { cx } from '../../utils/classNames'
 import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { TourCard } from './TourCard'
@@ -11,18 +11,19 @@ type Filter = 'Todos' | TourCategory
 
 const filters: Filter[] = ['Todos', 'Terra', 'Mar', 'Lancha', 'Experiência', 'Aluguel']
 
-function countByFilter(filter: Filter) {
+function countByFilter(tours: Tour[], filter: Filter) {
   return filter === 'Todos' ? tours.length : tours.filter((tour) => tour.category === filter).length
 }
 
 export function Tours() {
   const { t } = useLanguage()
+  const tours = useTours()
   const [activeFilter, setActiveFilter] = useState<Filter>('Todos')
 
   const visibleTours = useMemo(
     () =>
       activeFilter === 'Todos' ? tours : tours.filter((tour) => tour.category === activeFilter),
-    [activeFilter],
+    [activeFilter, tours],
   )
 
   return (
@@ -47,7 +48,7 @@ export function Tours() {
                 onClick={() => setActiveFilter(filter)}
               >
                 {t.tours.categories[filter]}
-                <span className={styles.count}>{countByFilter(filter)}</span>
+                <span className={styles.count}>{countByFilter(tours, filter)}</span>
               </button>
             ))}
           </div>

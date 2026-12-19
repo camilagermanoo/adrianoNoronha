@@ -3,7 +3,8 @@ import type { Picture } from 'vite-imagetools'
 import { Link, Navigate, useParams } from 'react-router'
 import { whatsAppLink } from '../data/navigation'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { tourRedirects, tours } from '../data/tours'
+import { tourRedirects } from '../data/tours'
+import { useTours } from '../data/tours/context'
 import { useLanguage } from '../i18n/context'
 import { htmlLang } from '../i18n/locales'
 import type { Tour, TourOption } from '../types'
@@ -19,7 +20,7 @@ import styles from './TourPage.module.css'
 
 const RELATED_LIMIT = 3
 
-function relatedTours(tour: Tour) {
+function relatedTours(tour: Tour, tours: Tour[]) {
   const sameCategory = tours.filter(
     (item) => item.id !== tour.id && item.category === tour.category,
   )
@@ -186,6 +187,7 @@ function galleryItemStyle(photo: Picture) {
 export function TourPage() {
   const { tourId } = useParams()
   const { t, l } = useLanguage()
+  const tours = useTours()
   const tour = tours.find((item) => item.id === tourId)
   const title = tour ? l(tour.title) : ''
 
@@ -404,7 +406,7 @@ export function TourPage() {
       <section className={`container ${styles.section}`}>
         <h2 className={styles.heading}>{t.tourPage.related}</h2>
         <div className={styles.related}>
-          {relatedTours(tour).map((item, index) => (
+          {relatedTours(tour, tours).map((item, index) => (
             <TourCard key={item.id} tour={item} index={index} />
           ))}
         </div>

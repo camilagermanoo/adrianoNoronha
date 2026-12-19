@@ -66,7 +66,7 @@ import type { Picture } from 'vite-imagetools'
 import type { Tour, TourFact, TourOption, TourPolicy } from '../../types'
 import { factLabels } from './labels'
 
-interface BoatConfig {
+export interface BoatConfig {
   option: TourOption
   archived?: boolean
   summary?: Localized
@@ -201,7 +201,7 @@ function boatTour({
   }
 }
 
-const privateBoats: BoatConfig[] = [
+export const privateBoats: BoatConfig[] = [
   {
     option: {
       id: 'invictus-fly',
@@ -1674,74 +1674,79 @@ const privateBoats: BoatConfig[] = [
   },
 ]
 
-const activeBoats = privateBoats.filter((boat) => !boat.archived)
+export function buildPrivateBoatsTour(boats: BoatConfig[]): Tour {
+  const activeBoats = boats.filter((boat) => !boat.archived)
 
-const privateBoatsTour: Tour = {
-  id: 'lanchas-privativas',
-  cardShowsOptions: true,
-  category: 'Lancha',
-  title: { pt: 'Lanchas privativas', en: 'Private boats', es: 'Lanchas privadas' },
-  summary: {
-    pt: 'Passeios exclusivos de lancha em Noronha: escolha a embarcação ideal para o seu grupo.',
-    en: 'Private boat trips in Noronha: choose the right boat for your group.',
-    es: 'Paseos exclusivos en lancha en Noronha: elige la embarcación ideal para tu grupo.',
-  },
-  description: {
-    pt: 'Conheça Fernando de Noronha pelo mar com conforto e exclusividade. Cada lancha tem estrutura, roteiro, cardápio e valores próprios, então veja os detalhes de cada uma abaixo e fale com o Adriano para reservar.',
-    en: 'Discover Fernando de Noronha by sea with comfort and privacy. Each boat has its own layout, route, menu and prices, so check the details of each one below and message Adriano to book.',
-    es: 'Conoce Fernando de Noronha por el mar con comodidad y exclusividad. Cada lancha tiene su propia estructura, recorrido, menú y precios, así que mira los detalles de cada una abajo y habla con Adriano para reservar.',
-  },
-  details: {
-    pt: [
-      `${activeBoats.length} opções de lanchas`,
-      '8h30 às 12h30 ou 14h30 às 18h30',
-      'Passeios exclusivos',
-    ],
-    en: [`${activeBoats.length} boat options`, '8:30 am–12:30 pm or 2:30–6:30 pm', 'Private trips'],
-    es: [
-      `${activeBoats.length} opciones de lanchas`,
-      '8:30–12:30 h o 14:30–18:30 h',
-      'Paseos exclusivos',
-    ],
-  },
-  image: iateInvictusFly,
-  badge: dolphinsBadge,
-  optionStyle: 'named',
-  options: activeBoats.map(boatOption),
-  policies: [
-    schedulePolicy,
-    {
-      icon: 'mapPin',
-      title: { pt: 'Transfer', en: 'Transfer', es: 'Traslado' },
-      items: {
-        pt: [
-          'O transfer não está incluso nas lanchas privativas.',
-          'A exceção é a Lancha Albatroz NX 50, com transfer mediante disponibilidade, até 5 pessoas.',
-        ],
-        en: [
-          'Transfer is not included on the private boats.',
-          'The exception is the Albatroz NX 50 boat, with transfer subject to availability, up to 5 people.',
-        ],
-        es: [
-          'El traslado no está incluido en las lanchas privadas.',
-          'La excepción es la Lancha Albatroz NX 50, con traslado según disponibilidad, hasta 5 personas.',
-        ],
-      },
+  return {
+    id: 'lanchas-privativas',
+    cardShowsOptions: true,
+    category: 'Lancha',
+    title: { pt: 'Lanchas privativas', en: 'Private boats', es: 'Lanchas privadas' },
+    summary: {
+      pt: 'Passeios exclusivos de lancha em Noronha: escolha a embarcação ideal para o seu grupo.',
+      en: 'Private boat trips in Noronha: choose the right boat for your group.',
+      es: 'Paseos exclusivos en lancha en Noronha: elige la embarcación ideal para tu grupo.',
     },
-    {
-      icon: 'wave',
-      title: { pt: 'Golfinhos', en: 'Dolphins', es: 'Delfines' },
-      items: {
-        pt: ['Em todos os passeios de lancha há chance de ver golfinhos.'],
-        en: ['Every boat trip has a chance to see dolphins.'],
-        es: ['En todos los paseos en lancha hay chance de ver delfines.'],
-      },
+    description: {
+      pt: 'Conheça Fernando de Noronha pelo mar com conforto e exclusividade. Cada lancha tem estrutura, roteiro, cardápio e valores próprios, então veja os detalhes de cada uma abaixo e fale com o Adriano para reservar.',
+      en: 'Discover Fernando de Noronha by sea with comfort and privacy. Each boat has its own layout, route, menu and prices, so check the details of each one below and message Adriano to book.',
+      es: 'Conoce Fernando de Noronha por el mar con comodidad y exclusividad. Cada lancha tiene su propia estructura, recorrido, menú y precios, así que mira los detalles de cada una abajo y habla con Adriano para reservar.',
     },
-  ],
+    details: {
+      pt: [
+        `${activeBoats.length} opções de lanchas`,
+        '8h30 às 12h30 ou 14h30 às 18h30',
+        'Passeios exclusivos',
+      ],
+      en: [
+        `${activeBoats.length} boat options`,
+        '8:30 am–12:30 pm or 2:30–6:30 pm',
+        'Private trips',
+      ],
+      es: [
+        `${activeBoats.length} opciones de lanchas`,
+        '8:30–12:30 h o 14:30–18:30 h',
+        'Paseos exclusivos',
+      ],
+    },
+    image: iateInvictusFly,
+    badge: dolphinsBadge,
+    optionStyle: 'named',
+    options: activeBoats.map(boatOption),
+    policies: [
+      schedulePolicy,
+      {
+        icon: 'mapPin',
+        title: { pt: 'Transfer', en: 'Transfer', es: 'Traslado' },
+        items: {
+          pt: [
+            'O transfer não está incluso nas lanchas privativas.',
+            'A exceção é a Lancha Albatroz NX 50, com transfer mediante disponibilidade, até 5 pessoas.',
+          ],
+          en: [
+            'Transfer is not included on the private boats.',
+            'The exception is the Albatroz NX 50 boat, with transfer subject to availability, up to 5 people.',
+          ],
+          es: [
+            'El traslado no está incluido en las lanchas privadas.',
+            'La excepción es la Lancha Albatroz NX 50, con traslado según disponibilidad, hasta 5 personas.',
+          ],
+        },
+      },
+      {
+        icon: 'wave',
+        title: { pt: 'Golfinhos', en: 'Dolphins', es: 'Delfines' },
+        items: {
+          pt: ['Em todos os passeios de lancha há chance de ver golfinhos.'],
+          en: ['Every boat trip has a chance to see dolphins.'],
+          es: ['En todos los paseos en lancha hay chance de ver delfines.'],
+        },
+      },
+    ],
+  }
 }
 
-export const boatTours: Tour[] = [
-  privateBoatsTour,
+export const otherBoatTours: Tour[] = [
   boatTour({
     option: {
       id: 'transparente',
