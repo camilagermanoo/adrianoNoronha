@@ -211,9 +211,9 @@ const privateBoats: BoatConfig[] = [
         es: 'Lancha Albatroz NX 50',
       },
       summary: {
-        pt: 'Esse passeio dispensa comentários! A lancha vai de uma ponta a outra da ilha, com parada para banho e mergulho na Baía do Sancho, a praia mais bonita do mundo. No caminho, mergulhamos com tubarões, vemos golfinhos, fazemos planasub e contemplamos o fundo do mar de Fernando de Noronha. E o festival gastronômico a bordo é ainda melhor.',
-        en: 'This trip speaks for itself! The boat goes from one end of the island to the other, with a stop to swim and snorkel at Baía do Sancho, the most beautiful beach in the world. Along the way, we swim with sharks, see dolphins, go planasub (towed snorkeling) and take in the seabed of Fernando de Noronha. And the food festival on board is even better.',
-        es: '¡Este paseo no necesita comentarios! La lancha va de una punta a otra de la isla, con parada para nadar y bucear en la Baía do Sancho, la playa más linda del mundo. En el camino, buceamos con tiburones, vemos delfines, hacemos planasub y contemplamos el fondo del mar de Fernando de Noronha. Y el festival gastronómico a bordo es todavía mejor.',
+        pt: 'Roteiro de 4 horas de uma ponta a outra da ilha, com acesso autorizado à Praia do Sancho, no Parque Nacional Marinho, e parada sujeita às condições do mar e do Parque. No caminho, há possibilidade de avistar golfinhos e tubarões, com planasub e banho de mar conforme as condições do mar. A bordo, um festival gastronômico com sabores do mar, churrasco especial, petiscos, frutas, saladas e chocolates.',
+        en: 'A 4-hour route from one end of the island to the other, with authorized access to Praia do Sancho, in the Marine National Park, and a stop subject to sea and Park conditions. Along the way, you may spot dolphins and sharks, with planasub (towed snorkeling) and swimming depending on sea conditions. On board, a food festival with seafood, a special barbecue, snacks, fruit, salads and chocolates.',
+        es: 'Recorrido de 4 horas de una punta a otra de la isla, con acceso autorizado a la Praia do Sancho, en el Parque Nacional Marino, y parada sujeta a las condiciones del mar y del Parque. En el camino, es posible avistar delfines y tiburones, con planasub y baño de mar según las condiciones del mar. A bordo, un festival gastronómico con sabores del mar, parrillada especial, picoteo, frutas, ensaladas y chocolates.',
       },
       facts: [
         {
@@ -229,55 +229,70 @@ const privateBoats: BoatConfig[] = [
         {
           icon: 'compass',
           label: { pt: 'Parada', en: 'Stop', es: 'Parada' },
-          value: { pt: 'Baía do Sancho', en: 'Baía do Sancho', es: 'Baía do Sancho' },
+          value: {
+            pt: 'Praia do Sancho, com acesso autorizado',
+            en: 'Praia do Sancho, with authorized access',
+            es: 'Praia do Sancho, con acceso autorizado',
+          },
         },
         {
           icon: 'wave',
           label: { pt: 'No mar', en: 'At sea', es: 'En el mar' },
           value: {
-            pt: 'Tubarões e golfinhos',
-            en: 'Sharks and dolphins',
-            es: 'Tiburones y delfines',
+            pt: 'Possibilidade de avistar golfinhos e tubarões',
+            en: 'You may spot dolphins and sharks',
+            es: 'Posibilidad de avistar delfines y tiburones',
           },
         },
         {
           icon: 'mask',
           label: { pt: 'Snorkel', en: 'Snorkel', es: 'Snorkel' },
-          value: { pt: 'Equipamento incluso', en: 'Gear included', es: 'Equipo incluido' },
+          value: {
+            pt: 'Alugue o equipamento no porto',
+            en: 'Rent the gear at the port',
+            es: 'Alquila el equipo en el puerto',
+          },
         },
         {
           icon: 'wave',
           label: { pt: 'Planasub', en: 'Planasub', es: 'Planasub' },
-          value: { pt: 'Incluso', en: 'Included', es: 'Incluido' },
+          value: {
+            pt: 'Conforme as condições do mar',
+            en: 'Depending on sea conditions',
+            es: 'Según las condiciones del mar',
+          },
         },
       ],
       includes: {
         pt: [
           'De uma ponta a outra da ilha',
-          'Parada para banho e mergulho na Baía do Sancho',
-          'Equipamento de snorkel',
-          'Atividade de planasub',
-          'Festival gastronômico: batata-frita, pipoca, sashimi, ceviche, peixe na brasa, peixe na mostarda, carpaccio, picanha, linguiça toscana, pão na brasa, bruschetta, frios, frutas e chocolate',
-          'Penne ao molho de queijo parmesão ou de tomate fresco com manjericão, com medalhões de cavala grelhados ou tiras de picanha grelhada',
-          'Água e gelo, com cooler a bordo; outras bebidas podem ser pedidas à equipe',
+          'Acesso autorizado à Praia do Sancho, com parada sujeita às condições do mar e do Parque',
+          'Planasub e banho de mar, conforme as condições do mar',
+          'Sabores do mar: sashimi, ceviche, churrasco de peixe, peixe ao molho de mostarda e carpaccio',
+          'Churrasco especial: picanha, linguiça toscana e pão de alho',
+          'Entradas e petiscos: bruschettas, queijos, salaminhos e azeitonas',
+          'Para completar: frutas frescas, saladas e chocolates',
+          'Água e gelo, com cooler a bordo',
         ],
         en: [
           'From one end of the island to the other',
-          'Swimming and snorkeling stop at Baía do Sancho',
-          'Snorkel gear',
-          'Planasub (towed snorkeling)',
-          'Food festival: fries, popcorn, sashimi, ceviche, grilled fish, fish in mustard sauce, carpaccio, picanha, Tuscan sausage, grilled bread, bruschetta, cold cuts, fruit and chocolate',
-          'Penne with parmesan or fresh tomato and basil sauce, with grilled mackerel medallions or grilled picanha strips',
-          'Water and ice, with a cooler on board; other drinks can be requested from the crew',
+          'Authorized access to Praia do Sancho, with a stop subject to sea and Park conditions',
+          'Planasub (towed snorkeling) and swimming, depending on sea conditions',
+          'Seafood: sashimi, ceviche, grilled fish, fish in mustard sauce and carpaccio',
+          'Special barbecue: picanha, Tuscan sausage and garlic bread',
+          'Starters and snacks: bruschettas, cheeses, salami and olives',
+          'To finish: fresh fruit, salads and chocolates',
+          'Water and ice, with a cooler on board',
         ],
         es: [
           'De una punta a otra de la isla',
-          'Parada para nadar y bucear en la Baía do Sancho',
-          'Equipo de snorkel',
-          'Actividad de planasub',
-          'Festival gastronómico: papas fritas, palomitas, sashimi, ceviche, pescado a la brasa, pescado a la mostaza, carpaccio, picaña, longaniza toscana, pan a la brasa, bruschetta, fiambres, frutas y chocolate',
-          'Penne con salsa de queso parmesano o de tomate fresco con albahaca, con medallones de caballa a la parrilla o tiras de picaña a la parrilla',
-          'Agua y hielo, con cooler a bordo; otras bebidas se pueden pedir al equipo',
+          'Acceso autorizado a la Praia do Sancho, con parada sujeta a las condiciones del mar y del Parque',
+          'Planasub y baño de mar, según las condiciones del mar',
+          'Sabores del mar: sashimi, ceviche, pescado a la brasa, pescado en salsa de mostaza y carpaccio',
+          'Parrillada especial: picaña, longaniza toscana y pan de ajo',
+          'Entradas y picoteo: bruschettas, quesos, salamines y aceitunas',
+          'Para terminar: frutas frescas, ensaladas y chocolates',
+          'Agua y hielo, con cooler a bordo',
         ],
       },
       photos: [
@@ -304,9 +319,9 @@ const privateBoats: BoatConfig[] = [
       },
     },
     summary: {
-      pt: 'De uma ponta a outra da ilha, com parada na Baía do Sancho e festival gastronômico a bordo.',
-      en: 'From one end of the island to the other, with a stop at Baía do Sancho and a food festival on board.',
-      es: 'De una punta a otra de la isla, con parada en la Baía do Sancho y festival gastronómico a bordo.',
+      pt: 'De uma ponta a outra da ilha, com acesso autorizado à Praia do Sancho e festival gastronômico a bordo.',
+      en: 'From one end of the island to the other, with authorized access to Praia do Sancho and a food festival on board.',
+      es: 'De una punta a otra de la isla, con acceso autorizado a la Praia do Sancho y festival gastronómico a bordo.',
     },
     transferIncluded: true,
     transferNote: {
@@ -322,6 +337,29 @@ const privateBoats: BoatConfig[] = [
       },
     },
     gallery: [iateInvictusFly, invictusFlybridge, invictusMesa, invictusSuite, invictusBanheiro],
+    policies: [
+      {
+        icon: 'alert',
+        title: { pt: 'Importante', en: 'Important', es: 'Importante' },
+        items: {
+          pt: [
+            'Máscaras, snorkels e nadadeiras não são disponibilizados a bordo. Quem precisar pode alugar em uma loja no porto, antes do embarque.',
+            'Água e gelo estão inclusos, com cooler a bordo. Bebidas alcoólicas e refrigerantes são à parte e devem ser pedidos com antecedência; não há serviço de bar.',
+            'Avistamentos de animais são naturais e não garantidos. Atividades e paradas dependem das condições do mar, da segurança e das regras ambientais.',
+          ],
+          en: [
+            'Masks, snorkels and fins are not provided on board. If you need them, you can rent them at a shop at the port before boarding.',
+            'Water and ice are included, with a cooler on board. Alcoholic drinks and soft drinks are extra and must be requested in advance; there is no bar service.',
+            'Wildlife sightings are natural and not guaranteed. Activities and stops depend on sea conditions, safety and environmental rules.',
+          ],
+          es: [
+            'Máscaras, snorkels y aletas no están disponibles a bordo. Si los necesitas, puedes alquilarlos en una tienda del puerto antes de embarcar.',
+            'Agua y hielo están incluidos, con cooler a bordo. Las bebidas alcohólicas y los refrescos se pagan aparte y deben pedirse con anticipación; no hay servicio de bar.',
+            'Los avistamientos de animales son naturales y no están garantizados. Las actividades y paradas dependen de las condiciones del mar, la seguridad y las reglas ambientales.',
+          ],
+        },
+      },
+    ],
   },
   {
     option: {
