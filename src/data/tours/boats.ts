@@ -395,6 +395,15 @@ const privateBoats: BoatConfig[] = [
           },
         },
         {
+          icon: 'mapPin',
+          label: { pt: 'Encontro', en: 'Meeting point', es: 'Encuentro' },
+          value: {
+            pt: 'Loja Nosso Drink, na descida da Praia do Porto',
+            en: 'Nosso Drink shop, on the way down to Praia do Porto',
+            es: 'Tienda Nosso Drink, en la bajada a la Praia do Porto',
+          },
+        },
+        {
           icon: 'mask',
           label: { pt: 'Snorkel', en: 'Snorkel', es: 'Snorkel' },
           value: { pt: 'Equipamento incluso', en: 'Gear included', es: 'Equipo incluido' },
