@@ -2,11 +2,12 @@ import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../../components/Logo/Logo'
-import { privateBoats } from '../../data/tours/boats'
-import type { BoatSetting } from '../../data/tours/boatSettings'
+import { settingsLookup, type CatalogSetting } from '../../data/tours/catalogSettings'
+import type { TourCategory } from '../../types'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { createAdminApi, getAdminClient, type AdminApi } from './adminApi'
-import { BoatEditor } from './BoatEditor'
+import { adminCatalog, adminCategories, categoryLabels } from './catalog'
+import { TourEditor } from './TourEditor'
 import styles from './AdminPage.module.css'
 
 function useNoIndex() {
@@ -69,9 +70,20 @@ function LoginForm({ supabase }: { supabase: SupabaseClient }) {
   )
 }
 
-export function BoatList({ api }: { api: AdminApi }) {
-  const [settings, setSettings] = useState<BoatSetting[] | null>(null)
+type Filter = 'Todos' | TourCategory
+
+const filters: Filter[] = ['Todos', ...adminCategories]
+
+const countByFilter = (filter: Filter) =>
+  filter === 'Todos'
+    ? adminCatalog.length
+    : adminCatalog.filter((item) => item.tour.category === filter).length
+
+export function TourList({ api }: { api: AdminApi }) {
+  const [settings, setSettings] = useState<CatalogSetting[] | null>(null)
   const [loadError, setLoadError] = useState(false)
+  const [filter, setFilter] = useState<Filter>('Todos')
+  const lookup = useMemo(() => settingsLookup(settings ?? []), [settings])
 
   useEffect(() => {
     api
@@ -83,43 +95,57 @@ export function BoatList({ api }: { api: AdminApi }) {
   if (loadError) {
     return (
       <p role="alert" className={styles.error}>
-        Não foi possível carregar as lanchas. Atualize a página para tentar de novo.
+        Não foi possível carregar os passeios. Atualize a página para tentar de novo.
       </p>
     )
   }
 
-  if (!settings) return <p className={styles.hint}>Carregando as lanchas…</p>
+  if (!settings) return <p className={styles.hint}>Carregando os passeios…</p>
 
-  const updateSetting = (boatId: string, next?: BoatSetting) =>
-    setSettings((current) => [
-      ...(current ?? []).filter((item) => item.boatId !== boatId),
-      ...(next ? [next] : []),
-    ])
+  const visible =
+    filter === 'Todos' ? adminCatalog : adminCatalog.filter((item) => item.tour.category === filter)
 
   return (
-    <div className={styles.list}>
-      {privateBoats.map((boat) => {
-        const boatId = boat.option.id
-        return (
-          <BoatEditor
-            key={boatId}
-            boat={boat}
-            setting={settings.find((item) => item.boatId === boatId)}
-            onUpload={(file) => api.uploadPhoto(boatId, file)}
-            onSave={async (values, removedUploads) => {
-              await api.saveSetting(boatId, values, removedUploads)
-              const isEmpty =
-                values.archived === null && values.prices === null && values.photos === null
-              updateSetting(boatId, isEmpty ? undefined : { boatId, ...values })
-            }}
-            onReset={async (uploads) => {
-              await api.resetSetting(boatId, uploads)
-              updateSetting(boatId)
+    <>
+      <div className={styles.tabs} role="tablist" aria-label="Categorias de passeios">
+        {filters.map((item) => (
+          <button
+            key={item}
+            type="button"
+            role="tab"
+            aria-selected={filter === item}
+            className={filter === item ? styles.tabActive : styles.tab}
+            onClick={() => setFilter(item)}
+          >
+            {categoryLabels[item]}
+            <span className={styles.tabCount}>{countByFilter(item)}</span>
+          </button>
+        ))}
+      </div>
+      <div className={styles.list} role="tabpanel" aria-label={categoryLabels[filter]}>
+        {visible.map((item) => (
+          <TourEditor
+            key={item.tour.id}
+            item={item}
+            lookup={lookup}
+            onUpload={(folder, file) => api.uploadPhoto(folder, file)}
+            onSave={async (changes, removedUploads) => {
+              await api.saveChanges(changes, removedUploads)
+              setSettings((current) => {
+                const changed = new Set([
+                  ...changes.deletes,
+                  ...changes.upserts.map((entry) => entry.key),
+                ])
+                return [
+                  ...(current ?? []).filter((setting) => !changed.has(setting.key)),
+                  ...changes.upserts.map(({ key, values }) => ({ key, ...values })),
+                ]
+              })
             }}
           />
-        )
-      })}
-    </div>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -146,17 +172,18 @@ function AdminPanel({ supabase }: { supabase: SupabaseClient }) {
     <>
       <div className={styles.intro}>
         <div>
-          <h1>Lanchas privativas</h1>
+          <h1>Passeios</h1>
           <p className={styles.hint}>
-            Mostre ou esconda lanchas, mude preços e organize as fotos. Depois de salvar, as
-            mudanças aparecem no site para os visitantes.
+            Toque em um passeio para abrir. Você pode mostrar ou esconder passeios e opções, mudar
+            preços e organizar as fotos. Depois de salvar, as mudanças aparecem no site para os
+            visitantes.
           </p>
         </div>
         <button type="button" className={styles.secondary} onClick={() => supabase.auth.signOut()}>
           Sair
         </button>
       </div>
-      <BoatList api={api} />
+      <TourList api={api} />
     </>
   )
 }
@@ -170,8 +197,8 @@ export default function AdminPage() {
     <div className={styles.page}>
       <header className={styles.topbar}>
         <Logo />
-        <Link to="/passeios/lanchas-privativas" className={styles.siteLink}>
-          Ver lanchas no site
+        <Link to="/" className={styles.siteLink}>
+          Ver o site
         </Link>
       </header>
       <main className={styles.content}>

@@ -1,12 +1,13 @@
 # Painel do Adriano
 
-O painel fica em **/admin** (por exemplo, `https://www.adrianonoronhapasseios.com.br/admin`). Com ele, o Adriano entra com e-mail e senha e, nas lanchas privativas, pode:
+O painel fica em **/admin** (por exemplo, `https://www.adrianonoronhapasseios.com.br/admin`). Com ele, o Adriano entra com e-mail e senha e, em todos os passeios, separados pelas mesmas abas do site (Terra, Mar, Lanchas, Experiências e Aluguéis), pode:
 
-- mostrar ou esconder (arquivar) uma lancha;
-- mudar os valores da tabela de preços;
-- adicionar, remover e mudar a ordem das fotos.
+- mostrar ou esconder (arquivar) um passeio inteiro ou só uma das opções dele, como uma lancha privativa ou o Ilha Tour coletivo;
+- trocar a foto de capa, que aparece no card da página inicial e no topo da página do passeio;
+- adicionar, remover e mudar a ordem das fotos da galeria e de cada opção;
+- mudar os valores da tabela de preços.
 
-As mudanças ficam guardadas no [Supabase](https://supabase.com/). O site continua usando as informações do código como base: se o banco estiver fora do ar ou ainda não estiver configurado, o site mostra as lanchas como estão no código.
+As mudanças ficam guardadas no [Supabase](https://supabase.com/). O site continua usando as informações do código como base: se o banco estiver fora do ar ou ainda não estiver configurado, o site mostra os passeios como estão no código.
 
 ## Configuração (feita uma única vez)
 
@@ -109,9 +110,9 @@ No repositório do GitHub, abra **Settings** → **Secrets and variables** → *
 ### 8. Testar
 
 1. Abra `/admin`, entre com o e-mail e a senha do Adriano.
-2. Desmarque **Mostrar esta lancha no site** em uma lancha e clique em **Salvar alterações**.
-3. Abra a página das lanchas privativas: a lancha deve ter sumido.
-4. Volte ao painel, clique em **Voltar ao original** e confira se a lancha voltou.
+2. Abra um passeio, desmarque **Mostrar este passeio no site** e clique em **Salvar alterações**.
+3. Atualize a página inicial do site: o passeio deve ter sumido.
+4. Volte ao painel, clique em **Voltar ao original** e confira se o passeio voltou.
 
 ## Pausa do plano gratuito
 
@@ -120,9 +121,14 @@ No plano gratuito, o Supabase pausa projetos que ficam cerca de uma semana sem u
 ## Como o Adriano usa
 
 1. Entra em `/admin` com o e-mail e a senha.
-2. Em cada lancha:
-   - **Mostrar esta lancha no site**: desmarcar esconde a lancha sem apagar nada;
-   - **Preços**: muda os valores da tabela (os textos de observação do preço não mudam sozinhos);
-   - **Fotos**: as setas mudam a ordem, **Remover** tira a foto e **Adicionar fotos** envia fotos do celular, que são reduzidas automaticamente antes de subir.
-3. Clica em **Salvar alterações**. A mudança aparece para quem abrir ou atualizar o site.
-4. **Voltar ao original** desfaz tudo o que foi mudado naquela lancha.
+2. Escolhe a aba da categoria e toca no passeio para abrir.
+3. No passeio:
+   - **Mostrar este passeio no site**: desmarcar esconde o passeio sem apagar nada;
+   - **Foto de capa**: **Trocar foto** envia uma foto nova e **Usar a foto original** volta para a de antes;
+   - **Galeria** e **Fotos**: as setas mudam a ordem, **Remover** tira a foto e **Adicionar fotos** envia fotos do celular, que são reduzidas automaticamente antes de subir;
+   - nas opções (como cada lancha privativa), **Mostrar esta opção no site** esconde só aquela opção;
+   - **Preços**: muda os valores da tabela (os textos de observação do preço não mudam sozinhos).
+4. Clica em **Salvar alterações**. A mudança aparece para quem abrir ou atualizar o site.
+5. **Voltar ao original** desfaz tudo o que foi mudado naquele passeio.
+
+Quando todas as opções de um passeio ficam escondidas, o passeio inteiro sai do site.

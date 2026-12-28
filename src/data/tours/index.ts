@@ -1,6 +1,11 @@
 import type { Tour } from '../../types'
 import { buildPrivateBoatsTour, otherBoatTours, privateBoats } from './boats'
-import { applyBoatSettings, type BoatSetting } from './boatSettings'
+import {
+  applyBoatSettings,
+  applyTourSettings,
+  settingsLookup,
+  type CatalogSetting,
+} from './catalogSettings'
 import { divingTours } from './diving'
 import { experienceTours } from './experiences'
 import { landTours } from './land'
@@ -38,16 +43,27 @@ const orderIndex = (tour: Tour) => {
   return index === -1 ? tourOrder.length : index
 }
 
-export function buildTours(settings: BoatSetting[] = []): Tour[] {
-  return [
-    ...landTours,
-    ...seaTours,
-    ...divingTours,
-    buildPrivateBoatsTour(applyBoatSettings(privateBoats, settings)),
-    ...otherBoatTours,
-    ...experienceTours,
-    ...rentalTours,
-  ].sort((a, b) => orderIndex(a) - orderIndex(b))
+const sortTours = (list: Tour[]) => [...list].sort((a, b) => orderIndex(a) - orderIndex(b))
+
+export const catalogTours: Tour[] = sortTours([
+  ...landTours,
+  ...seaTours,
+  ...divingTours,
+  buildPrivateBoatsTour(privateBoats),
+  ...otherBoatTours,
+  ...experienceTours,
+  ...rentalTours,
+])
+
+export function buildTours(settings: CatalogSetting[] = []): Tour[] {
+  if (settings.length === 0) return catalogTours
+  const lookup = settingsLookup(settings)
+  const privateBoatsTour = buildPrivateBoatsTour(applyBoatSettings(privateBoats, lookup))
+  return catalogTours.flatMap((tour) => {
+    const base = tour.id === privateBoatsTour.id ? privateBoatsTour : tour
+    const applied = applyTourSettings(base, lookup)
+    return applied ? [applied] : []
+  })
 }
 
 export const tours: Tour[] = buildTours()
