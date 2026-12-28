@@ -81,6 +81,10 @@ export function Footer() {
 
       <div className={`container ${styles.bottom}`}>
         <p>{t.footer.rights(currentYear)}</p>
+        <Link to="/admin" rel="nofollow" className={styles.adminLink}>
+          <Icon name="shield" size={14} />
+          {t.footer.adminLink}
+        </Link>
       </div>
     </footer>
   )
