@@ -7,6 +7,8 @@ import type { TourCategory } from '../../types'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { createAdminApi, getAdminClient, type AdminApi } from './adminApi'
 import { adminCatalog, adminCategories, categoryLabels } from './catalog'
+import { Greeting } from './Greeting'
+import { greetingName } from './greetingName'
 import { TourEditor } from './TourEditor'
 import styles from './AdminPage.module.css'
 
@@ -172,11 +174,12 @@ function AdminPanel({ supabase }: { supabase: SupabaseClient }) {
     <>
       <div className={styles.intro}>
         <div>
+          <Greeting name={greetingName(session.user.user_metadata)} />
           <h1>Passeios</h1>
           <p className={styles.hint}>
-            Toque em um passeio para abrir. Você pode mostrar ou esconder passeios e opções, mudar
-            preços e organizar as fotos. Depois de salvar, as mudanças aparecem no site para os
-            visitantes.
+            Toque em um passeio para abrir. Você pode mostrar ou esconder passeios e opções, editar
+            os textos, escolher a capa, organizar as fotos e mudar os preços. Depois de salvar, as
+            mudanças aparecem no site para os visitantes.
           </p>
         </div>
         <button type="button" className={styles.secondary} onClick={() => supabase.auth.signOut()}>

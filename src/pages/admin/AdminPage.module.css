@@ -42,6 +42,69 @@
   margin: 0 0 var(--space-2);
 }
 
+.greeting {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-teal-700);
+}
+
+.greetingLetter,
+.greetingWave {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation: letter-in 0.45s ease-out forwards;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+
+.greetingWave {
+  transform-origin: 70% 80%;
+  animation:
+    letter-in 0.45s ease-out forwards,
+    wave 1.2s ease-in-out 2;
+  animation-delay: calc(var(--i) * 70ms + 150ms), calc(var(--i) * 70ms + 500ms);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  20%,
+  60% {
+    transform: rotate(16deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greetingLetter,
+  .greetingWave {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 .hint {
   margin: 0;
   color: var(--color-ink-600);
