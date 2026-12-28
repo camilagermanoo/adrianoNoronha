@@ -22,6 +22,7 @@ export interface SettingValues {
 
 export interface CatalogSetting extends SettingValues {
   key: string
+  updatedAt?: string
 }
 
 export const PRIVATE_BOATS_TOUR_ID = 'lanchas-privativas'
@@ -119,6 +120,9 @@ export function parseCatalogSettings(rows: unknown): CatalogSetting[] {
         prices,
         photos,
         texts: parseTexts(row.texts),
+        ...(typeof row.updated_at === 'string' && !Number.isNaN(Date.parse(row.updated_at))
+          ? { updatedAt: row.updated_at }
+          : {}),
       },
     ]
   })
