@@ -8,10 +8,7 @@ describe('AdminPage', () => {
     renderWithLanguage(<AdminPage />, { route: '/admin' })
 
     expect(screen.getByRole('alert')).toHaveTextContent('O painel ainda não foi configurado')
-    expect(screen.getByRole('link', { name: 'Ver lanchas no site' })).toHaveAttribute(
-      'href',
-      '/passeios/lanchas-privativas',
-    )
+    expect(screen.getByRole('link', { name: 'Ver o site' })).toHaveAttribute('href', '/')
     expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow',

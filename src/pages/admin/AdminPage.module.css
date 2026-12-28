@@ -63,22 +63,144 @@
   box-shadow: var(--shadow-sm);
 }
 
-.cardHeader {
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  padding: var(--space-2);
+  background: var(--color-sand-50);
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-lg);
+}
+
+.tab,
+.tabActive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-ink-900);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.tabActive {
+  background: var(--color-white);
+  color: var(--color-teal-700);
+  box-shadow: var(--shadow-sm);
+}
+
+.tabCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 var(--space-1);
+  font-size: 0.8rem;
+  color: var(--color-teal-700);
+  background: var(--color-teal-100);
+  border-radius: var(--radius-full);
+}
+
+.cardToggle {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.cardHeading {
+  display: grid;
+  gap: 2px;
+}
+
+.category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-teal-700);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-teal-700);
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-full);
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.option {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-sand-50);
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-md);
+}
+
+.optionTitle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-.cardHeader h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.photoButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.linkButton {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 .badgeLive,
 .badgeArchived {
+  flex-shrink: 0;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   font-size: 0.85rem;
@@ -150,6 +272,8 @@
 .login input:focus-visible,
 .toggle input:focus-visible,
 .card button:focus-visible,
+.tab:focus-visible,
+.tabActive:focus-visible,
 .primary:focus-visible,
 .secondary:focus-visible,
 .upload:focus-within {
@@ -322,5 +446,26 @@
 
   .priceField small {
     grid-column: 1;
+  }
+
+  .cardToggle {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cardToggle .badgeLive,
+  .cardToggle .badgeArchived {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .chevron {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .tab,
+  .tabActive {
+    padding: 0 var(--space-3);
   }
 }

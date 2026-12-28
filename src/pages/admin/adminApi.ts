@@ -1,9 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import {
-  parseBoatSettings,
-  type BoatPhotoRef,
-  type BoatSetting,
-} from '../../data/tours/boatSettings'
+  parseCatalogSettings,
+  type CatalogSetting,
+  type PhotoRef,
+} from '../../data/tours/catalogSettings'
 import {
   boatPhotosBucket,
   boatSettingsTable,
@@ -12,7 +12,7 @@ import {
   supabaseUrl,
 } from '../../lib/supabaseConfig'
 import { resizeImage } from '../../utils/resizeImage'
-import type { BoatEditorValues } from './BoatEditor'
+import type { SettingChanges } from './editorState'
 
 let client: SupabaseClient | null = null
 
@@ -36,36 +36,36 @@ export function createAdminApi(supabase: SupabaseClient) {
   }
 
   return {
-    async loadSettings(): Promise<BoatSetting[]> {
+    async loadSettings(): Promise<CatalogSetting[]> {
       const { data, error } = await supabase
         .from(boatSettingsTable)
         .select('boat_id,archived,prices,photos')
       if (error) throw error
-      return parseBoatSettings(data)
+      return parseCatalogSettings(data)
     },
 
-    async saveSetting(boatId: string, values: BoatEditorValues, removedUploads: string[]) {
-      const isEmpty = values.archived === null && values.prices === null && values.photos === null
-      const { error } = isEmpty
-        ? await supabase.from(boatSettingsTable).delete().eq('boat_id', boatId)
-        : await supabase.from(boatSettingsTable).upsert({
-            boat_id: boatId,
+    async saveChanges({ upserts, deletes }: SettingChanges, removedUploads: string[]) {
+      if (upserts.length > 0) {
+        const updatedAt = new Date().toISOString()
+        const { error } = await supabase.from(boatSettingsTable).upsert(
+          upserts.map(({ key, values }) => ({
+            boat_id: key,
             ...values,
-            updated_at: new Date().toISOString(),
-          })
-      if (error) throw error
+            updated_at: updatedAt,
+          })),
+        )
+        if (error) throw error
+      }
+      if (deletes.length > 0) {
+        const { error } = await supabase.from(boatSettingsTable).delete().in('boat_id', deletes)
+        if (error) throw error
+      }
       await removeUploads(removedUploads).catch(() => undefined)
     },
 
-    async resetSetting(boatId: string, uploads: string[]) {
-      const { error } = await supabase.from(boatSettingsTable).delete().eq('boat_id', boatId)
-      if (error) throw error
-      await removeUploads(uploads).catch(() => undefined)
-    },
-
-    async uploadPhoto(boatId: string, file: File): Promise<BoatPhotoRef> {
+    async uploadPhoto(folder: string, file: File): Promise<PhotoRef> {
       const { blob, width, height } = await resizeImage(file)
-      const path = `${boatId}/${Date.now()}-${crypto.randomUUID()}.webp`
+      const path = `${folder}/${Date.now()}-${crypto.randomUUID()}.webp`
       const bucket = supabase.storage.from(boatPhotosBucket)
       const { error } = await bucket.upload(path, blob, {
         contentType: 'image/webp',

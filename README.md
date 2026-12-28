@@ -29,17 +29,17 @@ O Adriano é guia credenciado em Fernando de Noronha e divulgava seus passeios e
 
 ## Funcionalidades
 
-|     | Funcionalidade                   | Detalhes                                                                                                                                                |
-| --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🌎  | **Português, inglês e espanhol** | Troca instantânea, lembra a escolha do visitante e detecta o idioma do navegador. Título, descrição e `lang` da página acompanham o idioma.             |
-| 💬  | **Reserva pelo WhatsApp**        | Planejador rápido, formulário de combo e botões de cada passeio geram a mensagem pronta no idioma do visitante.                                         |
-| 🗂️  | **Catálogo filtrável**           | Abas por categoria (Terra, Mar, Mergulho, Aluguel) com contadores e janela de detalhes acessível.                                                       |
-| 🗓️  | **Roteiros de 3, 5 e 7 dias**    | Linha do tempo dia a dia montada a partir do catálogo de passeios.                                                                                      |
-| 🎠  | **Carrossel de destinos**        | Rolagem infinita e automática, que pausa com mouse, toque ou foco e respeita `prefers-reduced-motion`.                                                  |
-| ⭐  | **Depoimentos reais**            | Exibidos no idioma original, com aviso de tradução nos demais idiomas.                                                                                  |
-| 🧭  | **Navegação inteligente**        | Menu destaca a seção visível, botão de voltar ao topo e animações suaves ao rolar.                                                                      |
-| 🔗  | **Prévia ao compartilhar**       | Metadados Open Graph e Twitter Card com imagem própria.                                                                                                 |
-| 🛠️  | **Painel do Adriano**            | Em `/admin`, com login, o Adriano arquiva lanchas, muda preços e organiza fotos sem mexer no código. Veja [docs/painel-admin.md](docs/painel-admin.md). |
+|     | Funcionalidade                   | Detalhes                                                                                                                                                       |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🌎  | **Português, inglês e espanhol** | Troca instantânea, lembra a escolha do visitante e detecta o idioma do navegador. Título, descrição e `lang` da página acompanham o idioma.                    |
+| 💬  | **Reserva pelo WhatsApp**        | Planejador rápido, formulário de combo e botões de cada passeio geram a mensagem pronta no idioma do visitante.                                                |
+| 🗂️  | **Catálogo filtrável**           | Abas por categoria (Terra, Mar, Mergulho, Aluguel) com contadores e janela de detalhes acessível.                                                              |
+| 🗓️  | **Roteiros de 3, 5 e 7 dias**    | Linha do tempo dia a dia montada a partir do catálogo de passeios.                                                                                             |
+| 🎠  | **Carrossel de destinos**        | Rolagem infinita e automática, que pausa com mouse, toque ou foco e respeita `prefers-reduced-motion`.                                                         |
+| ⭐  | **Depoimentos reais**            | Exibidos no idioma original, com aviso de tradução nos demais idiomas.                                                                                         |
+| 🧭  | **Navegação inteligente**        | Menu destaca a seção visível, botão de voltar ao topo e animações suaves ao rolar.                                                                             |
+| 🔗  | **Prévia ao compartilhar**       | Metadados Open Graph e Twitter Card com imagem própria.                                                                                                        |
+| 🛠️  | **Painel do Adriano**            | Em `/admin`, com login, o Adriano esconde passeios e opções, troca fotos e muda preços sem mexer no código. Veja [docs/painel-admin.md](docs/painel-admin.md). |
 
 <div align="center">
   <img src="docs/preview-desktop.webp" alt="Página inicial no computador" width="640" />

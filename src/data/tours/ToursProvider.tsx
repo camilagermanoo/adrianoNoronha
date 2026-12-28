@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { fetchBoatSettingsRows } from '../../lib/supabaseConfig'
-import { parseBoatSettings, type BoatSetting } from './boatSettings'
+import { parseCatalogSettings, type CatalogSetting } from './catalogSettings'
 import { ToursContext } from './context'
 import { buildTours } from './index'
 
 const CACHE_KEY = 'boatSettings'
 
-function readCache(): BoatSetting[] {
+function readCache(): CatalogSetting[] {
   try {
     const cached = localStorage.getItem(CACHE_KEY)
-    return cached ? parseBoatSettings(JSON.parse(cached)) : []
+    return cached ? parseCatalogSettings(JSON.parse(cached)) : []
   } catch {
     return []
   }
@@ -32,7 +32,7 @@ export function ToursProvider({
   children,
   loadSettings = fetchBoatSettingsRows,
 }: ToursProviderProps) {
-  const [settings, setSettings] = useState<BoatSetting[]>(readCache)
+  const [settings, setSettings] = useState<CatalogSetting[]>(readCache)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -40,7 +40,7 @@ export function ToursProvider({
       .then((rows) => {
         if (!Array.isArray(rows)) return
         writeCache(rows)
-        setSettings(parseBoatSettings(rows))
+        setSettings(parseCatalogSettings(rows))
       })
       .catch(() => undefined)
     return () => controller.abort()
