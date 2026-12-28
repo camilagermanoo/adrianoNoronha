@@ -7,10 +7,10 @@ export const boatPhotosBucket = 'boat-photos'
 
 export async function fetchBoatSettingsRows(signal?: AbortSignal): Promise<unknown> {
   if (!isSupabaseConfigured) return []
-  const response = await fetch(
-    `${supabaseUrl}/rest/v1/${boatSettingsTable}?select=boat_id,archived,prices,photos`,
-    { headers: { apikey: supabaseKey }, signal },
-  )
+  const response = await fetch(`${supabaseUrl}/rest/v1/${boatSettingsTable}?select=*`, {
+    headers: { apikey: supabaseKey },
+    signal,
+  })
   if (!response.ok) throw new Error(`Supabase respondeu ${response.status}`)
   return response.json()
 }

@@ -179,6 +179,68 @@
   font-size: 1.1rem;
 }
 
+.notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-sky-100);
+  color: var(--color-ink-900);
+  font-size: 0.95rem;
+}
+
+.languages {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.textField {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.textField textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-sm);
+  background: var(--color-sand-50);
+  resize: vertical;
+}
+
+.textField textarea:focus-visible {
+  outline: 3px solid var(--color-sky-400);
+  outline-offset: 2px;
+}
+
+.missing {
+  color: var(--color-ink-900);
+  background: var(--color-sun-100);
+  font-weight: 600;
+}
+
+.coverButton {
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-teal-700);
+  border: 1px solid var(--color-teal-600);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.coverButton:disabled {
+  color: var(--color-white);
+  background: var(--color-teal-600);
+  cursor: default;
+}
+
 .photoButtons {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,12 @@
 import { useId, useMemo, useState } from 'react'
-import type { PhotoRef, SettingsLookup } from '../../data/tours/catalogSettings'
+import type { Picture } from 'vite-imagetools'
+import {
+  GALLERY_SOURCE,
+  optionSource,
+  resolveCover,
+  type PhotoRef,
+  type SettingsLookup,
+} from '../../data/tours/catalogSettings'
 import { formatCurrency } from '../../utils/format'
 import type { AdminTour } from './catalog'
 import { categoryLabels } from './catalog'
@@ -10,6 +17,7 @@ import {
   parsePrices,
   pricesAreValid,
   sameList,
+  textsAreValid,
   tourKeys,
   uploadUrls,
   visibleOptionCount,
@@ -17,6 +25,7 @@ import {
   type SettingChanges,
   type TourState,
 } from './editorState'
+import { LocalizedField } from './LocalizedField'
 import { PhotoManager } from './PhotoManager'
 import styles from './AdminPage.module.css'
 
@@ -55,6 +64,13 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
   const busy = status === 'saving' || uploading !== null
   const badge = statusLabel(item, state)
   const multipleOptions = item.options.length > 1
+  const coverRef = state.cover[0]
+  const resolveCoverPhotos = (refs: PhotoRef[]): Picture[] =>
+    refs.flatMap((ref) => {
+      const picture = 'url' in ref || ref.source ? resolveCover(tour, ref) : item.cover[0]
+      return picture ? [picture] : []
+    })
+  const useAsCover = (ref: PhotoRef) => update((current) => ({ ...current, cover: [ref] }))
 
   const update = (next: (current: TourState) => TourState) => {
     setState(next)
@@ -96,6 +112,11 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
     if (!pricesAreValid(state)) {
       setStatus('error')
       setMessage('Confira os preços: use só números inteiros maiores que zero.')
+      return
+    }
+    if (!textsAreValid(state)) {
+      setStatus('error')
+      setMessage('Preencha os textos nos três idiomas: português, inglês e espanhol.')
       return
     }
     setStatus('saving')
@@ -170,12 +191,38 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
             <span>Mostrar este passeio no site</span>
           </label>
 
+          <p className={styles.notice}>
+            Os textos aparecem em português, inglês e espanhol. Se mudar um texto em português,
+            atualize também o inglês e o espanhol.
+          </p>
+
+          <LocalizedField
+            legend="Resumo"
+            hint="Frase curta do card na página inicial e do topo da página do passeio."
+            rows={2}
+            value={state.texts.summary}
+            onChange={(summary) =>
+              update((current) => ({ ...current, texts: { ...current.texts, summary } }))
+            }
+          />
+
+          <LocalizedField
+            legend="Descrição"
+            hint="Texto da parte “Sobre o passeio”."
+            rows={5}
+            value={state.texts.description}
+            onChange={(description) =>
+              update((current) => ({ ...current, texts: { ...current.texts, description } }))
+            }
+          />
+
           <PhotoManager
             legend="Foto de capa"
-            hint="Aparece no card da página inicial e no topo da página do passeio."
+            hint="Aparece no card da página inicial e no topo da página do passeio. Envie uma foto nova ou toque em “Usar como capa” em qualquer foto abaixo."
             name={title}
             base={item.cover}
             photos={state.cover}
+            resolve={resolveCoverPhotos}
             single
             uploading={uploading === 'cover'}
             onChange={(cover) => update((current) => ({ ...current, cover }))}
@@ -193,6 +240,9 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
             base={item.gallery}
             photos={state.gallery}
             minimum={item.gallery.length > 0 ? 1 : 0}
+            coverSource={GALLERY_SOURCE}
+            coverRef={coverRef}
+            onUseAsCover={useAsCover}
             uploading={uploading === 'gallery'}
             onChange={(gallery) => update((current) => ({ ...current, gallery }))}
             onUpload={(files) =>
@@ -222,6 +272,26 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
                     <span>Mostrar esta opção no site</span>
                   </label>
                 )}
+                <LocalizedField
+                  legend={multipleOptions ? 'Texto da opção' : 'Texto da modalidade'}
+                  hint="Texto que aparece junto com os preços e as fotos desta opção."
+                  rows={4}
+                  value={optionState.texts.summary}
+                  onChange={(summary) =>
+                    updateOption(index, (current) => ({ texts: { ...current.texts, summary } }))
+                  }
+                />
+                {optionState.texts.includes && (
+                  <LocalizedField
+                    legend="O que está incluso"
+                    hint="Escreva um item por linha."
+                    rows={5}
+                    value={optionState.texts.includes}
+                    onChange={(includes) =>
+                      updateOption(index, (current) => ({ texts: { ...current.texts, includes } }))
+                    }
+                  />
+                )}
                 {prices.length > 0 && (
                   <fieldset className={styles.fieldset}>
                     <legend>Preços (R$)</legend>
@@ -248,11 +318,23 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
                         )}
                       </label>
                     ))}
-                    <p className={styles.hint}>
-                      Os textos de observação do preço não mudam sozinhos. Se precisar mudar um
-                      texto, fale com a Camila.
-                    </p>
+                    {optionState.texts.priceNote && (
+                      <p className={styles.hint}>
+                        Se mudar um preço, confira se a observação do preço abaixo continua certa.
+                      </p>
+                    )}
                   </fieldset>
+                )}
+                {optionState.texts.priceNote && (
+                  <LocalizedField
+                    legend="Observação do preço"
+                    hint="Texto pequeno que aparece logo abaixo da tabela de preços."
+                    rows={3}
+                    value={optionState.texts.priceNote}
+                    onChange={(priceNote) =>
+                      updateOption(index, (current) => ({ texts: { ...current.texts, priceNote } }))
+                    }
+                  />
                 )}
                 <PhotoManager
                   legend={multipleOptions ? 'Fotos da opção' : 'Fotos do passeio'}
@@ -260,6 +342,9 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
                   name={optionName}
                   base={option.option.photos}
                   photos={optionState.photos}
+                  coverSource={optionSource(option.option.id)}
+                  coverRef={coverRef}
+                  onUseAsCover={useAsCover}
                   uploading={uploading === `option-${index}`}
                   onChange={(photos) => updateOption(index, () => ({ photos }))}
                   onUpload={(files) =>

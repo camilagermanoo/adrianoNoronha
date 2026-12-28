@@ -2,6 +2,7 @@ import type { ChangeEvent } from 'react'
 import type { Picture } from 'vite-imagetools'
 import { ResponsiveImage } from '../../components/ResponsiveImage/ResponsiveImage'
 import { resolvePhotos, type PhotoRef } from '../../data/tours/catalogSettings'
+import { asCoverRef } from './editorState'
 import styles from './AdminPage.module.css'
 
 interface PhotoManagerProps {
@@ -15,6 +16,35 @@ interface PhotoManagerProps {
   uploading: boolean
   onChange: (photos: PhotoRef[]) => void
   onUpload: (files: File[]) => void
+  resolve?: (photos: PhotoRef[]) => Picture[]
+  coverSource?: string
+  coverRef?: PhotoRef
+  onUseAsCover?: (ref: PhotoRef) => void
+}
+
+function CoverButton({
+  candidate,
+  coverRef,
+  label,
+  onUseAsCover,
+}: {
+  candidate: PhotoRef
+  coverRef?: PhotoRef
+  label: string
+  onUseAsCover: (ref: PhotoRef) => void
+}) {
+  const isCover = JSON.stringify(candidate) === JSON.stringify(coverRef)
+  return (
+    <button
+      type="button"
+      className={styles.coverButton}
+      onClick={() => onUseAsCover(candidate)}
+      disabled={isCover}
+      aria-label={isCover ? `A ${label} é a capa` : `Usar ${label} como capa`}
+    >
+      {isCover ? 'É a capa' : 'Usar como capa'}
+    </button>
+  )
 }
 
 export function PhotoManager({
@@ -28,10 +58,15 @@ export function PhotoManager({
   uploading,
   onChange,
   onUpload,
+  resolve = (refs) => resolvePhotos(base, refs),
+  coverSource,
+  coverRef,
+  onUseAsCover,
 }: PhotoManagerProps) {
   const section = legend.toLowerCase()
-  const pictures = resolvePhotos(base, photos)
-  const isOriginalCover = single && photos.length === 1 && 'builtin' in photos[0]
+  const pictures = resolve(photos)
+  const isOriginalCover =
+    single && photos.length === 1 && 'builtin' in photos[0] && !photos[0].source
 
   const move = (index: number, direction: -1 | 1) => {
     const target = index + direction
@@ -89,6 +124,14 @@ export function PhotoManager({
                     Remover
                   </button>
                 </div>
+              )}
+              {!single && onUseAsCover && coverSource && (
+                <CoverButton
+                  candidate={asCoverRef(photos[index], coverSource)}
+                  coverRef={coverRef}
+                  label={`foto ${index + 1} de ${section} de ${name}`}
+                  onUseAsCover={onUseAsCover}
+                />
               )}
             </li>
           ))}
