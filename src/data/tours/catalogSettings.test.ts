@@ -42,8 +42,9 @@ describe('parseCatalogSettings', () => {
         archived: true,
         prices: [300],
         photos: [{ builtin: 1 }, upload],
+        texts: null,
       },
-      { key: 'leo-23', archived: null, prices: null, photos: null },
+      { key: 'leo-23', archived: null, prices: null, photos: null, texts: null },
     ])
   })
 
@@ -170,5 +171,95 @@ describe('buildTours', () => {
       })),
     )
     expect(tours.find((tour) => tour.id === 'lanchas-privativas')).toBeUndefined()
+  })
+})
+
+describe('texts and cover choice', () => {
+  const texts = { pt: 'Novo texto', en: 'New text', es: 'Texto nuevo' }
+
+  it('reads texts only when the three languages are filled', () => {
+    const [setting] = parseCatalogSettings([
+      {
+        boat_id: tourKey('canoa-havaiana'),
+        texts: {
+          summary: texts,
+          description: { pt: 'Só português', en: '', es: 'Solo' },
+          includes: { pt: [' Água ', ''], en: ['Water'], es: ['Agua'] },
+          priceNote: 'texto solto',
+        },
+      },
+    ])
+    expect(setting.texts).toEqual({
+      summary: texts,
+      includes: { pt: ['Água'], en: ['Water'], es: ['Agua'] },
+    })
+  })
+
+  it('applies the tour and option texts', () => {
+    const lookup = settingsLookup([
+      {
+        key: tourKey('ilha-tour'),
+        archived: null,
+        prices: null,
+        photos: null,
+        texts: { summary: texts, description: texts },
+      },
+      {
+        key: optionKey('ilha-tour', 'privativo'),
+        archived: null,
+        prices: null,
+        photos: null,
+        texts: { summary: texts, priceNote: texts, includes: { pt: ['A'], en: ['A'], es: ['A'] } },
+      },
+    ])
+    const tour = applyTourSettings(ilhaTour, lookup)!
+    expect(tour.summary).toEqual(texts)
+    expect(tour.description).toEqual(texts)
+    const privativo = tour.options!.find((option) => option.id === 'privativo')!
+    expect(privativo.summary).toEqual(texts)
+    expect(privativo.priceNote).toEqual(texts)
+    expect(privativo.includes).toEqual({ pt: ['A'], en: ['A'], es: ['A'] })
+  })
+
+  it('uses a gallery or option photo as the cover', () => {
+    const fromGallery = applyTourSettings(
+      canoa,
+      settingsLookup([
+        {
+          key: coverKey('canoa-havaiana'),
+          archived: null,
+          prices: null,
+          photos: [{ builtin: 2, source: 'gallery' }],
+        },
+      ]),
+    )!
+    expect(fromGallery.image).toBe(canoa.gallery![2])
+    expect(fromGallery.heroImage).toBe(canoa.gallery![2])
+
+    const coletivo = ilhaTour.options!.find((option) => option.id === 'coletivo')!
+    const fromOption = applyTourSettings(
+      ilhaTour,
+      settingsLookup([
+        {
+          key: coverKey('ilha-tour'),
+          archived: null,
+          prices: null,
+          photos: [{ builtin: 1, source: 'option:coletivo' }],
+        },
+      ]),
+    )!
+    expect(fromOption.image).toBe(coletivo.photos[1])
+  })
+
+  it('uses a private boat photo as the cover of the private boats page', () => {
+    const tour = buildTours([
+      {
+        key: coverKey('lanchas-privativas'),
+        archived: null,
+        prices: null,
+        photos: [{ builtin: 0, source: 'option:victa-maris-50' }],
+      },
+    ]).find((item) => item.id === 'lanchas-privativas')!
+    expect(tour.image).toBe(victa.option.photos[0])
   })
 })

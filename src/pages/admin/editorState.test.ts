@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { coverKey, optionKey, settingsLookup, tourKey } from '../../data/tours/catalogSettings'
 import { adminCatalog } from './catalog'
-import { buildChanges, defaultTourState, initialTourState, uploadUrls } from './editorState'
+import {
+  buildChanges,
+  defaultTourState,
+  initialTourState,
+  textsAreValid,
+  uploadUrls,
+} from './editorState'
 
 const upload = { url: 'https://exemplo.supabase.co/nova.webp', width: 800, height: 600 }
 const ilhaTour = adminCatalog.find((item) => item.tour.id === 'ilha-tour')!
@@ -47,10 +53,13 @@ describe('buildChanges', () => {
 
     expect(buildChanges(ilhaTour, state, empty)).toEqual({
       upserts: [
-        { key: coverKey('ilha-tour'), values: { archived: null, prices: null, photos: [upload] } },
+        {
+          key: coverKey('ilha-tour'),
+          values: { archived: null, prices: null, photos: [upload], texts: null },
+        },
         {
           key: optionKey('ilha-tour', 'coletivo'),
-          values: { archived: true, prices: null, photos: null },
+          values: { archived: true, prices: null, photos: null, texts: null },
         },
       ],
       deletes: [],
@@ -82,5 +91,81 @@ describe('uploadUrls', () => {
     state.cover = [upload]
     state.options[0] = { ...state.options[0], photos: [{ builtin: 0 }, upload] }
     expect(uploadUrls(state)).toEqual([upload.url, upload.url])
+  })
+})
+
+describe('texts', () => {
+  it('saves only the texts that changed', () => {
+    const state = defaultTourState(ilhaTour)
+    state.texts = {
+      ...state.texts,
+      description: { pt: ' Nova descrição ', en: 'New description', es: 'Nueva descripción' },
+    }
+    const privativo = state.options[0]
+    state.options[0] = {
+      ...privativo,
+      texts: {
+        ...privativo.texts,
+        includes: privativo.texts.includes && {
+          ...privativo.texts.includes,
+          pt: 'Item um\n\n Item dois ',
+        },
+      },
+    }
+
+    const { upserts } = buildChanges(ilhaTour, state, empty)
+    expect(upserts).toEqual([
+      {
+        key: tourKey('ilha-tour'),
+        values: {
+          archived: null,
+          prices: null,
+          photos: null,
+          texts: {
+            description: { pt: 'Nova descrição', en: 'New description', es: 'Nueva descripción' },
+          },
+        },
+      },
+      {
+        key: optionKey('ilha-tour', 'privativo'),
+        values: {
+          archived: null,
+          prices: null,
+          photos: null,
+          texts: {
+            includes: {
+              pt: ['Item um', 'Item dois'],
+              en: ilhaTour.options[0].option.includes!.en,
+              es: ilhaTour.options[0].option.includes!.es,
+            },
+          },
+        },
+      },
+    ])
+  })
+
+  it('reads saved texts back into the form', () => {
+    const description = { pt: 'Texto salvo', en: 'Saved text', es: 'Texto guardado' }
+    const state = initialTourState(
+      ilhaTour,
+      settingsLookup([
+        {
+          key: tourKey('ilha-tour'),
+          archived: null,
+          prices: null,
+          photos: null,
+          texts: { description },
+        },
+      ]),
+    )
+    expect(state.texts.description).toEqual(description)
+    expect(state.texts.summary).toEqual(ilhaTour.tour.summary)
+  })
+
+  it('does not accept a text missing in one language', () => {
+    const state = defaultTourState(ilhaTour)
+    expect(textsAreValid(state)).toBe(true)
+    state.texts = { ...state.texts, summary: { ...state.texts.summary, es: '  ' } }
+    expect(textsAreValid(state)).toBe(false)
   })
 })

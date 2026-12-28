@@ -47,7 +47,7 @@ describe('TourEditor', () => {
         upserts: [
           {
             key: tourKey('canoa-havaiana'),
-            values: { archived: true, prices: null, photos: null },
+            values: { archived: true, prices: null, photos: null, texts: null },
           },
         ],
         deletes: [],
@@ -117,11 +117,11 @@ describe('TourEditor', () => {
         upserts: [
           {
             key: tourKey('canoa-havaiana'),
-            values: { archived: null, prices: null, photos: [...gallery, upload] },
+            values: { archived: null, prices: null, photos: [...gallery, upload], texts: null },
           },
           {
             key: coverKey('canoa-havaiana'),
-            values: { archived: null, prices: null, photos: [upload] },
+            values: { archived: null, prices: null, photos: [upload], texts: null },
           },
         ],
         deletes: [],
@@ -146,5 +146,91 @@ describe('TourEditor', () => {
       [upload.url, upload.url],
     )
     expect(await screen.findByText('No site')).toBeInTheDocument()
+  })
+})
+
+describe('TourEditor texts and cover', () => {
+  it('edits the description in the three languages', async () => {
+    const { onSave } = renderEditor()
+
+    await openEditor('Canoa havaiana')
+    for (const [language, text] of [
+      ['Português', 'Remada ao nascer do sol.'],
+      ['English', 'Sunrise paddle.'],
+      ['Español', 'Remada al amanecer.'],
+    ]) {
+      const field = screen.getByLabelText(`Descrição em ${language}`)
+      await userEvent.clear(field)
+      await userEvent.type(field, text)
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+
+    expect(onSave).toHaveBeenCalledWith(
+      {
+        upserts: [
+          {
+            key: tourKey('canoa-havaiana'),
+            values: {
+              archived: null,
+              prices: null,
+              photos: null,
+              texts: {
+                description: {
+                  pt: 'Remada ao nascer do sol.',
+                  en: 'Sunrise paddle.',
+                  es: 'Remada al amanecer.',
+                },
+              },
+            },
+          },
+        ],
+        deletes: [],
+      },
+      [],
+    )
+  })
+
+  it('asks to fill every language before saving', async () => {
+    const { onSave } = renderEditor()
+
+    await openEditor('Canoa havaiana')
+    await userEvent.clear(screen.getByLabelText('Resumo em English'))
+    expect(screen.getByText(/preencha este idioma/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+
+    expect(onSave).not.toHaveBeenCalled()
+    expect(screen.getByRole('status')).toHaveTextContent('Preencha os textos nos três idiomas')
+  })
+
+  it('uses a gallery photo as the cover', async () => {
+    const { onSave } = renderEditor()
+
+    await openEditor('Canoa havaiana')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Usar foto 3 de galeria de Canoa havaiana como capa' }),
+    )
+    expect(
+      screen.getByRole('button', { name: 'A foto 3 de galeria de Canoa havaiana é a capa' }),
+    ).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Usar a foto original' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+
+    expect(onSave).toHaveBeenCalledWith(
+      {
+        upserts: [
+          {
+            key: coverKey('canoa-havaiana'),
+            values: {
+              archived: null,
+              prices: null,
+              photos: [{ builtin: 2, source: 'gallery' }],
+              texts: null,
+            },
+          },
+        ],
+        deletes: [],
+      },
+      [],
+    )
   })
 })

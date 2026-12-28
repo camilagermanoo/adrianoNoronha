@@ -37,9 +37,7 @@ export function createAdminApi(supabase: SupabaseClient) {
 
   return {
     async loadSettings(): Promise<CatalogSetting[]> {
-      const { data, error } = await supabase
-        .from(boatSettingsTable)
-        .select('boat_id,archived,prices,photos')
+      const { data, error } = await supabase.from(boatSettingsTable).select('*')
       if (error) throw error
       return parseCatalogSettings(data)
     },
@@ -47,10 +45,12 @@ export function createAdminApi(supabase: SupabaseClient) {
     async saveChanges({ upserts, deletes }: SettingChanges, removedUploads: string[]) {
       if (upserts.length > 0) {
         const updatedAt = new Date().toISOString()
+        const withTexts = upserts.some(({ values }) => values.texts)
         const { error } = await supabase.from(boatSettingsTable).upsert(
-          upserts.map(({ key, values }) => ({
+          upserts.map(({ key, values: { texts, ...values } }) => ({
             boat_id: key,
             ...values,
+            ...(withTexts ? { texts: texts ?? null } : {}),
             updated_at: updatedAt,
           })),
         )

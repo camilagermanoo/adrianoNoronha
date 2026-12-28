@@ -3,7 +3,8 @@
 O painel fica em **/admin** (por exemplo, `https://www.adrianonoronhapasseios.com.br/admin`). Com ele, o Adriano entra com e-mail e senha e, em todos os passeios, separados pelas mesmas abas do site (Terra, Mar, Lanchas, Experiências e Aluguéis), pode:
 
 - mostrar ou esconder (arquivar) um passeio inteiro ou só uma das opções dele, como uma lancha privativa ou o Ilha Tour coletivo;
-- trocar a foto de capa, que aparece no card da página inicial e no topo da página do passeio;
+- mudar os textos em português, inglês e espanhol: o resumo, a descrição, o texto de cada opção, o que está incluso e a observação do preço;
+- escolher qual foto é a capa, que aparece no card da página inicial e no topo da página do passeio, entre as fotos do passeio ou enviando uma nova;
 - adicionar, remover e mudar a ordem das fotos da galeria e de cada opção;
 - mudar os valores da tabela de preços.
 
@@ -27,6 +28,7 @@ create table public.boat_settings (
   archived boolean,
   prices jsonb,
   photos jsonb,
+  texts jsonb,
   updated_at timestamptz not null default now()
 );
 
@@ -73,6 +75,12 @@ create policy "Administradores podem apagar fotos"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'boat-photos');
+```
+
+Se o projeto já tinha sido criado antes de os textos entrarem no painel, rode também esta linha, uma única vez, para criar o lugar onde os textos ficam guardados:
+
+```sql
+alter table public.boat_settings add column if not exists texts jsonb;
 ```
 
 ### 3. Impedir que qualquer pessoa crie conta
@@ -124,10 +132,12 @@ No plano gratuito, o Supabase pausa projetos que ficam cerca de uma semana sem u
 2. Escolhe a aba da categoria e toca no passeio para abrir.
 3. No passeio:
    - **Mostrar este passeio no site**: desmarcar esconde o passeio sem apagar nada;
-   - **Foto de capa**: **Trocar foto** envia uma foto nova e **Usar a foto original** volta para a de antes;
+   - **Resumo** e **Descrição**: cada texto tem um campo para português, inglês e espanhol, e os três precisam estar preenchidos;
+   - **Foto de capa**: **Trocar foto** envia uma foto nova, **Usar como capa**, embaixo de qualquer foto da galeria ou das opções, escolhe uma foto que já existe, e **Usar a foto original** volta para a de antes;
    - **Galeria** e **Fotos**: as setas mudam a ordem, **Remover** tira a foto e **Adicionar fotos** envia fotos do celular, que são reduzidas automaticamente antes de subir;
    - nas opções (como cada lancha privativa), **Mostrar esta opção no site** esconde só aquela opção;
-   - **Preços**: muda os valores da tabela (os textos de observação do preço não mudam sozinhos).
+   - em cada opção também dá para mudar o texto, a lista do que está incluso (um item por linha) e a observação do preço;
+   - **Preços**: muda os valores da tabela. Depois de mudar um preço, confira se a observação do preço continua certa.
 4. Clica em **Salvar alterações**. A mudança aparece para quem abrir ou atualizar o site.
 5. **Voltar ao original** desfaz tudo o que foi mudado naquele passeio.
 
