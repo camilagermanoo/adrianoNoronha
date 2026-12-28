@@ -64,6 +64,22 @@
   font-size: 0.85rem;
 }
 
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity var(--transition-base);
+}
+
+.adminLink:hover,
+.adminLink:focus-visible {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr 1fr;

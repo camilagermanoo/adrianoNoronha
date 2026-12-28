@@ -252,6 +252,7 @@ const pt = {
     payment: 'Pagamento',
     paymentMethods: 'Dinheiro, Pix ou cartão mediante link (incluindo taxas)',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos os direitos reservados.`,
+    adminLink: 'Área do administrador',
   },
 }
 
@@ -501,6 +502,7 @@ const en: UiStrings = {
     payment: 'Payment',
     paymentMethods: 'Cash, Pix or card via payment link (fees included)',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. All rights reserved.`,
+    adminLink: 'Admin area',
   },
 }
 
@@ -748,6 +750,7 @@ const es: UiStrings = {
     payment: 'Pago',
     paymentMethods: 'Efectivo, Pix o tarjeta mediante link (incluyendo tasas)',
     rights: (year: number) => `© ${year} Adriano Noronha Passeios. Todos los derechos reservados.`,
+    adminLink: 'Área del administrador',
   },
 }
 
