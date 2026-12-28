@@ -9,6 +9,8 @@ import { createAdminApi, getAdminClient, type AdminApi } from './adminApi'
 import { adminCatalog, adminCategories, categoryLabels } from './catalog'
 import { Greeting } from './Greeting'
 import { greetingName } from './greetingName'
+import { matchesSearch } from './listHelpers'
+import { UNSAVED_MESSAGE, useUnsavedChanges } from './useUnsavedChanges'
 import { TourEditor } from './TourEditor'
 import styles from './AdminPage.module.css'
 
@@ -81,10 +83,16 @@ const countByFilter = (filter: Filter) =>
     ? adminCatalog.length
     : adminCatalog.filter((item) => item.tour.category === filter).length
 
-export function TourList({ api }: { api: AdminApi }) {
+interface TourListProps {
+  api: AdminApi
+  onDirtyChange?: (tourId: string, dirty: boolean) => void
+}
+
+export function TourList({ api, onDirtyChange }: TourListProps) {
   const [settings, setSettings] = useState<CatalogSetting[] | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [filter, setFilter] = useState<Filter>('Todos')
+  const [query, setQuery] = useState('')
   const lookup = useMemo(() => settingsLookup(settings ?? []), [settings])
 
   useEffect(() => {
@@ -104,11 +112,22 @@ export function TourList({ api }: { api: AdminApi }) {
 
   if (!settings) return <p className={styles.hint}>Carregando os passeios…</p>
 
-  const visible =
-    filter === 'Todos' ? adminCatalog : adminCatalog.filter((item) => item.tour.category === filter)
+  const isVisible = (item: (typeof adminCatalog)[number]) =>
+    (filter === 'Todos' || item.tour.category === filter) && matchesSearch(item, query)
+  const visibleCount = adminCatalog.filter(isVisible).length
+  const searching = query.trim().length > 0
 
   return (
     <>
+      <label className={styles.search}>
+        <span>Buscar passeio</span>
+        <input
+          type="search"
+          value={query}
+          placeholder="Ex.: canoa, Victa Maris, buggy"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
       <div className={styles.tabs} role="tablist" aria-label="Categorias de passeios">
         {filters.map((item) => (
           <button
@@ -124,27 +143,42 @@ export function TourList({ api }: { api: AdminApi }) {
           </button>
         ))}
       </div>
+      {searching && (
+        <p className={styles.hint} role="status">
+          {visibleCount === 0
+            ? 'Nenhum passeio encontrado. Confira o nome ou troque de aba.'
+            : visibleCount === 1
+              ? '1 passeio encontrado.'
+              : `${visibleCount} passeios encontrados.`}
+        </p>
+      )}
       <div className={styles.list} role="tabpanel" aria-label={categoryLabels[filter]}>
-        {visible.map((item) => (
-          <TourEditor
-            key={item.tour.id}
-            item={item}
-            lookup={lookup}
-            onUpload={(folder, file) => api.uploadPhoto(folder, file)}
-            onSave={async (changes, removedUploads) => {
-              await api.saveChanges(changes, removedUploads)
-              setSettings((current) => {
-                const changed = new Set([
-                  ...changes.deletes,
-                  ...changes.upserts.map((entry) => entry.key),
-                ])
-                return [
-                  ...(current ?? []).filter((setting) => !changed.has(setting.key)),
-                  ...changes.upserts.map(({ key, values }) => ({ key, ...values })),
-                ]
-              })
-            }}
-          />
+        {adminCatalog.map((item) => (
+          <div key={item.tour.id} hidden={!isVisible(item)}>
+            <TourEditor
+              item={item}
+              lookup={lookup}
+              onDirtyChange={onDirtyChange}
+              onUpload={(folder, file) => api.uploadPhoto(folder, file)}
+              onSave={async (changes, removedUploads) => {
+                await api.saveChanges(changes, removedUploads)
+                setSettings((current) => {
+                  const changed = new Set([
+                    ...changes.deletes,
+                    ...changes.upserts.map((entry) => entry.key),
+                  ])
+                  return [
+                    ...(current ?? []).filter((setting) => !changed.has(setting.key)),
+                    ...changes.upserts.map(({ key, values }) => ({
+                      key,
+                      ...values,
+                      updatedAt: new Date().toISOString(),
+                    })),
+                  ]
+                })
+              }}
+            />
+          </div>
         ))}
       </div>
     </>
@@ -155,6 +189,12 @@ function AdminPanel({ supabase }: { supabase: SupabaseClient }) {
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(false)
   const api = useMemo(() => createAdminApi(supabase), [supabase])
+  const { hasUnsaved, onDirtyChange } = useUnsavedChanges()
+
+  const signOut = () => {
+    if (hasUnsaved && !window.confirm(UNSAVED_MESSAGE)) return
+    supabase.auth.signOut()
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -182,11 +222,11 @@ function AdminPanel({ supabase }: { supabase: SupabaseClient }) {
             mudanças aparecem no site para os visitantes.
           </p>
         </div>
-        <button type="button" className={styles.secondary} onClick={() => supabase.auth.signOut()}>
+        <button type="button" className={styles.secondary} onClick={signOut}>
           Sair
         </button>
       </div>
-      <TourList api={api} />
+      <TourList api={api} onDirtyChange={onDirtyChange} />
     </>
   )
 }
@@ -200,7 +240,7 @@ export default function AdminPage() {
     <div className={styles.page}>
       <header className={styles.topbar}>
         <Logo />
-        <Link to="/" className={styles.siteLink}>
+        <Link to="/" target="_blank" rel="noopener" className={styles.siteLink}>
           Ver o site
         </Link>
       </header>

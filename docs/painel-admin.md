@@ -129,7 +129,7 @@ No plano gratuito, o Supabase pausa projetos que ficam cerca de uma semana sem u
 ## Como o Adriano usa
 
 1. Entra em `/admin` com o e-mail e a senha.
-2. Escolhe a aba da categoria e toca no passeio para abrir.
+2. Escolhe a aba da categoria ou digita o nome em **Buscar passeio** (vale o nome do passeio ou de uma opção, como "Victa Maris") e toca no passeio para abrir. Cada passeio mostra a data e a hora da última alteração feita pelo painel, no horário de Noronha.
 3. No passeio:
    - **Mostrar este passeio no site**: desmarcar esconde o passeio sem apagar nada;
    - **Resumo** e **Descrição**: cada texto tem um campo para português, inglês e espanhol, e os três precisam estar preenchidos;
@@ -140,5 +140,7 @@ No plano gratuito, o Supabase pausa projetos que ficam cerca de uma semana sem u
    - **Preços**: muda os valores da tabela. Depois de mudar um preço, confira se a observação do preço continua certa.
 4. Clica em **Salvar alterações**. A mudança aparece para quem abrir ou atualizar o site.
 5. **Voltar ao original** desfaz tudo o que foi mudado naquele passeio.
+
+Enquanto houver mudanças sem salvar, o passeio mostra o selo **Não salvo** e o painel pergunta antes de fechar a página ou de sair. As mudanças continuam guardadas ao trocar de aba ou fazer uma busca.
 
 Quando todas as opções de um passeio ficam escondidas, o passeio inteiro sai do site.

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import type { Picture } from 'vite-imagetools'
 import {
   GALLERY_SOURCE,
@@ -25,6 +25,7 @@ import {
   type SettingChanges,
   type TourState,
 } from './editorState'
+import { formatUpdatedAt, lastUpdated } from './listHelpers'
 import { LocalizedField } from './LocalizedField'
 import { PhotoManager } from './PhotoManager'
 import styles from './AdminPage.module.css'
@@ -34,6 +35,7 @@ interface TourEditorProps {
   lookup: SettingsLookup
   onSave: (changes: SettingChanges, removedUploads: string[]) => Promise<void>
   onUpload: (folder: string, file: File) => Promise<PhotoRef>
+  onDirtyChange?: (tourId: string, dirty: boolean) => void
 }
 
 type Status = 'idle' | 'saving' | 'saved' | 'error'
@@ -47,7 +49,7 @@ function statusLabel(item: AdminTour, state: TourState) {
   return { text: `${visible} de ${item.options.length} opções no site`, live: true }
 }
 
-export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) {
+export function TourEditor({ item, lookup, onSave, onUpload, onDirtyChange }: TourEditorProps) {
   const id = useId()
   const { tour } = item
   const title = tour.title.pt
@@ -60,6 +62,13 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
   const [message, setMessage] = useState('')
 
   const isDirty = !sameList([state], [initial])
+  const updatedAt = lastUpdated(item, lookup)
+
+  useEffect(() => {
+    onDirtyChange?.(tour.id, isDirty)
+  }, [onDirtyChange, tour.id, isDirty])
+
+  useEffect(() => () => onDirtyChange?.(tour.id, false), [onDirtyChange, tour.id])
   const hasCustomSettings = tourKeys(item).some((key) => lookup(key)) || sessionUploads.length > 0
   const busy = status === 'saving' || uploading !== null
   const badge = statusLabel(item, state)
@@ -170,8 +179,16 @@ export function TourEditor({ item, lookup, onSave, onUpload }: TourEditorProps) 
             {title}
           </span>
           {multipleOptions && <span className={styles.hint}>{item.options.length} opções</span>}
+          <span className={styles.updated}>
+            {updatedAt
+              ? `Última alteração em ${formatUpdatedAt(updatedAt)}`
+              : 'Sem alterações pelo painel'}
+          </span>
         </span>
-        <span className={badge.live ? styles.badgeLive : styles.badgeArchived}>{badge.text}</span>
+        <span className={styles.badges}>
+          <span className={badge.live ? styles.badgeLive : styles.badgeArchived}>{badge.text}</span>
+          {isDirty && <span className={styles.badgeUnsaved}>Não salvo</span>}
+        </span>
         <span className={styles.chevron} aria-hidden="true">
           {open ? '−' : '+'}
         </span>
