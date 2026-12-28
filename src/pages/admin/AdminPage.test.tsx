@@ -1,7 +1,12 @@
 import { screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { renderWithLanguage } from '../../test/render'
 import AdminPage from './AdminPage'
+
+vi.mock('../../lib/supabaseConfig', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/supabaseConfig')>()),
+  isSupabaseConfigured: false,
+}))
 
 describe('AdminPage', () => {
   it('explains that the panel still needs to be set up', () => {
